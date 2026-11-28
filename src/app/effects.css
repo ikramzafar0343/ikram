@@ -1,0 +1,211 @@
+/* Signature effects: text swap, mask reveals, SVG line drawing, outline-to-fill text, ribbon, path trail. */
+
+/* Text swap — the label slides up and an identical copy slides in from below. */
+.swap {
+  display: inline-grid;
+  overflow: hidden;
+  line-height: 1.2;
+}
+.swap > span {
+  grid-area: 1 / 1;
+  transition: transform 0.55s var(--ease-out-expo);
+}
+.swap > span + span {
+  transform: translateY(105%);
+}
+:is(a, button):hover .swap > span:first-child,
+:is(a, button):focus-visible .swap > span:first-child {
+  transform: translateY(-105%);
+}
+:is(a, button):hover .swap > span + span,
+:is(a, button):focus-visible .swap > span + span {
+  transform: none;
+}
+
+/* Image / mockup mask reveal: grows from an inset rounded window, inner content settles from 1.15x. */
+.js [data-mask] {
+  clip-path: inset(14% 10% 14% 10% round 2.5rem);
+  transition: clip-path 1.3s var(--ease-in-out-quart);
+  transition-delay: var(--d, 0ms);
+}
+.js [data-mask] .mask-inner {
+  transform: scale(1.15);
+  transition: transform 1.6s var(--ease-out-expo);
+  transition-delay: var(--d, 0ms);
+}
+.js [data-mask][data-shown] {
+  clip-path: inset(0 0 0 0 round 0);
+}
+.js [data-mask][data-shown] .mask-inner {
+  transform: none;
+}
+
+/* SVG line drawing: strokes with pathLength="1" draw in when their [data-draw] parent is shown. */
+.js [data-draw] .draw {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 1.4s var(--ease-in-out-quart);
+  transition-delay: calc(var(--d, 0ms) + var(--sd, 0ms));
+}
+.js [data-draw][data-shown] .draw {
+  stroke-dashoffset: 0;
+}
+.js [data-draw] .pop {
+  opacity: 0;
+  transform: scale(0.6);
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: opacity 0.6s var(--ease-out-expo), transform 0.8s var(--ease-out-expo);
+  transition-delay: calc(var(--d, 0ms) + var(--sd, 600ms));
+}
+.js [data-draw][data-shown] .pop {
+  opacity: 1;
+  transform: none;
+}
+
+/* Outline → solid text driven by --p (scroll progress). */
+.fill-text {
+  color: transparent;
+  -webkit-text-stroke: 1px var(--color-ink);
+  background-image: linear-gradient(var(--color-ink), var(--color-ink));
+  background-repeat: no-repeat;
+  background-size: calc(var(--p, 0) * 100%) 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  padding-bottom: 0.14em;
+  box-decoration-break: clone;
+}
+
+/* Hero ribbon: the stroke draws from off-screen left, loops round the portrait and exits right. */
+.ribbon-path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+.js[data-intro='seen'] .ribbon-path {
+  animation: ribbon-draw 3.6s var(--ease-in-out-quart) 0.5s forwards;
+}
+.ribbon-tip {
+  stroke-dasharray: 0.06 1;
+  stroke-dashoffset: 0.06;
+  opacity: 0;
+}
+.js[data-intro='seen'] .ribbon-tip {
+  animation: ribbon-tip 3.6s var(--ease-in-out-quart) 0.5s forwards;
+}
+@keyframes ribbon-draw {
+  to { stroke-dashoffset: 0; }
+}
+@keyframes ribbon-tip {
+  0% { opacity: 1; stroke-dashoffset: 0.06; }
+  92% { opacity: 1; }
+  100% { opacity: 0; stroke-dashoffset: -0.94; }
+}
+.portrait-pop {
+  opacity: 0;
+  transform: scale(0.88) rotate(-6deg);
+}
+.js[data-intro='seen'] .portrait-pop {
+  animation: portrait-pop 1s cubic-bezier(0.34, 1.56, 0.64, 1) 0.3s forwards;
+}
+@keyframes portrait-pop {
+  to { opacity: 1; transform: none; }
+}
+html:not(.js) .portrait-pop,
+html:not(.js) .ribbon-path {
+  opacity: 1;
+  transform: none;
+  stroke-dashoffset: 0;
+}
+
+/* Process path: a light trail loops along a dashed curve (mask dash offset 0 → -1). */
+.trail-mask {
+  stroke-dasharray: 0.28 0.72;
+  animation: trail 4.2s linear infinite;
+  animation-play-state: paused;
+}
+[data-shown] .trail-mask {
+  animation-play-state: running;
+}
+@keyframes trail {
+  to { stroke-dashoffset: -1; }
+}
+
+/* Float + drift helpers for illustrations and card symbols */
+.float {
+  animation: float-y 5s ease-in-out infinite;
+  animation-delay: var(--fd, 0s);
+}
+.drift {
+  transition: transform 1.2s var(--ease-out-expo);
+}
+.group:hover .drift {
+  transform: translate(-6%, -4%) rotate(-6deg) scale(1.06);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js [data-mask] {
+    clip-path: none;
+  }
+  .js [data-mask] .mask-inner {
+    transform: none;
+  }
+  .js [data-draw] .draw,
+  .ribbon-path {
+    stroke-dashoffset: 0;
+  }
+  .js [data-draw] .pop,
+  .portrait-pop {
+    opacity: 1;
+    transform: none;
+  }
+  .float,
+  .trail-mask {
+    animation: none;
+  }
+  .fill-text {
+    color: var(--color-ink);
+    -webkit-text-stroke: 0;
+  }
+}
+
+/* Typing code lines inside the hero's floating browser card */
+.code-line {
+  width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  animation: code-loop 7s steps(22) infinite;
+  animation-delay: calc(var(--cd, 0s) + 2.2s);
+}
+@keyframes code-loop {
+  0% { width: 0; }
+  18%, 82% { width: var(--w, 80%); }
+  96%, 100% { width: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .code-line {
+    width: var(--w, 80%);
+    animation: none;
+  }
+}
+
+/* Work filter (pure CSS) */
+#work-list[data-filter='Hosting'] [data-cat]:not([data-cat='Hosting']),
+#work-list[data-filter='Travel'] [data-cat]:not([data-cat='Travel']),
+#work-list[data-filter='Finance'] [data-cat]:not([data-cat='Finance']),
+#work-list[data-filter='Commerce'] [data-cat]:not([data-cat='Commerce']),
+#work-list[data-filter='Business'] [data-cat]:not([data-cat='Business']) {
+  display: none;
+}
+
+/* Monogram strokes draw once on load */
+.brand-stroke {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: ribbon-draw 1.2s var(--ease-in-out-quart) 0.2s forwards;
+}
+@media (prefers-reduced-motion: reduce) {
+  .brand-stroke {
+    stroke-dashoffset: 0;
+    animation: none;
+  }
+}

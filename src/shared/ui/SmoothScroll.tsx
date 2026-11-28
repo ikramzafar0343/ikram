@@ -1,0 +1,64 @@
+'use client'
+
+import { useEffect } from 'react'
+import { LOCK_EVENT, UNLOCK_EVENT } from '@/shared/lib/events'
+import { registerScroller } from '@/shared/lib/scroll'
+
+
+// Lenis is imported lazily, so the instance is typed structurally.
+type LenisLike = { raf: (t: number) => void; stop: () => void; start: () => void; destroy: () => void }
+
+/**
+ * Lenis smooth scrolling, loaded after first paint and skipped for reduced motion.
+ * Other components pause it with the lock/unlock window events (intro, menu).
+ */
+export function SmoothScroll() {
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    let lenis: LenisLike | null = null
+    let frame = 0
+    let cancelled = false
+    let locked = document.documentElement.dataset.intro !== 'seen'
+
+    const loop = (t: number) => {
+      lenis?.raf(t)
+      frame = requestAnimationFrame(loop)
+    }
+    const lock = () => {
+      locked = true
+      lenis?.stop()
+    }
+    const unlock = () => {
+      locked = false
+      lenis?.start()
+    }
+    window.addEventListener(LOCK_EVENT, lock)
+    window.addEventListener(UNLOCK_EVENT, unlock)
+
+    const boot = async () => {
+      const { default: Lenis } = await import('lenis')
+      if (cancelled) return
+      const instance = new Lenis({ duration: 1.15, anchors: true, autoRaf: false })
+      lenis = instance
+      registerScroller(instance)
+      if (locked) instance.stop()
+      frame = requestAnimationFrame(loop)
+    }
+    const idle = window.requestIdleCallback ?? ((cb: () => void) => window.setTimeout(cb, 200))
+    idle(() => {
+      boot().catch(() => {
+        /* Native scrolling remains if Lenis fails to load. */
+      })
+    })
+
+    return () => {
+      cancelled = true
+      cancelAnimationFrame(frame)
+      window.removeEventListener(LOCK_EVENT, lock)
+      window.removeEventListener(UNLOCK_EVENT, unlock)
+      registerScroller(null)
+      lenis?.destroy()
+    }
+  }, [])
+  return null
+}
