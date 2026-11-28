@@ -1,12 +1,12 @@
 'use client'
 
-import { useState } from 'react'
+import { useState, type ReactNode } from 'react'
 import type { Category } from '@/content/projects'
 
-type Props = { categories: readonly Category[]; total: number }
+type Props = { categories: readonly Category[]; total: number; icons: Record<string, ReactNode> }
 
-/** Category chips. Filtering itself is pure CSS keyed off #work-list[data-filter]. */
-export function WorkFilter({ categories, total }: Props) {
+/** Category chips with icons. Filtering itself is pure CSS keyed off #work-list[data-filter]. */
+export function WorkFilter({ categories, total, icons }: Props) {
   const [active, setActive] = useState<Category | 'All'>('All')
   const pick = (c: Category | 'All') => {
     setActive(c)
@@ -24,10 +24,11 @@ export function WorkFilter({ categories, total }: Props) {
           type="button"
           aria-pressed={active === c}
           onClick={() => pick(c)}
-          className="min-h-11 shrink-0 rounded-full border border-line px-5 text-sm font-semibold transition-colors hover:border-ink aria-pressed:border-ink aria-pressed:bg-ink aria-pressed:text-paper"
+          className="filter-chip group inline-flex min-h-11 shrink-0 items-center gap-2 rounded-full border border-line pl-4 pr-5 text-sm font-semibold transition-colors hover:border-ink aria-pressed:border-ink aria-pressed:bg-ink aria-pressed:text-paper"
         >
+          {icons[c]}
           {c}
-          {c === 'All' ? <span className="ml-1.5 font-mono text-xs opacity-60">{total}</span> : null}
+          {c === 'All' ? <span className="font-mono text-xs opacity-60">{total}</span> : null}
         </button>
       ))}
     </div>

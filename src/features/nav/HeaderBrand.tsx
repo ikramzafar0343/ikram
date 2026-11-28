@@ -1,18 +1,22 @@
 import { profile } from '@/content/profile'
+import { SIGNATURE_PATH } from './signature'
 
-/** Monogram mark: the I and Z strokes draw in on load. */
+/** Handwritten signature (traced artwork) that writes itself on, with a swoosh drawn beneath "Ikram". */
 export function HeaderBrand() {
   return (
-    <a href="#top" className="group flex min-h-11 items-center gap-3" aria-label={`${profile.name} — home`}>
-      <span className="grid size-10 place-items-center rounded-full bg-ink text-paper transition-transform duration-500 group-hover:rotate-[-8deg]">
-        <svg viewBox="0 0 32 32" className="size-5" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-          <path d="M8 7 V25" className="brand-stroke" pathLength={1} />
-          <path d="M14 7 H24 L14 25 H24" className="brand-stroke" pathLength={1} style={{ animationDelay: '0.25s' }} />
-        </svg>
-      </span>
-      <span className="hidden font-semibold tracking-tight sm:inline">
-        Ikram Zafar<span className="text-muted">.</span>
-      </span>
+    <a href="#top" className="group flex min-h-11 items-center" aria-label={`${profile.name} — home`}>
+      <svg viewBox="0 0 362 112" className="h-11 w-auto text-ink sm:h-12" aria-hidden focusable={false}>
+        <path className="sig-ink" d={SIGNATURE_PATH} fill="currentColor" fillRule="evenodd" />
+        <path
+          className="sig-swoosh"
+          pathLength={1}
+          d="M56 104 C 90 96, 130 90, 176 84"
+          fill="none"
+          stroke="#8a8a8a"
+          strokeWidth="4"
+          strokeLinecap="round"
+        />
+      </svg>
     </a>
   )
 }

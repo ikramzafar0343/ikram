@@ -6,14 +6,15 @@ import { Swap } from '@/shared/ui/Swap'
 import { ArrowRight } from '@/shared/ui/icons'
 import { HeroPortrait } from './HeroPortrait'
 import { ConsoleButton } from '@/shared/ui/ConsoleButton'
+import { Odometer } from './Odometer'
 
 const d = (ms: number) => ({ '--d': `${ms}ms` }) as CSSProperties
 
 export function Hero() {
   const stats = [
-    { value: `${shownProjects.length}`, label: 'Live sites shipped' },
-    { value: '2+', label: 'Years in production' },
-    { value: '2', label: 'Current roles' },
+    { value: shownProjects.length, suffix: '', label: 'Live sites shipped' },
+    { value: 2, suffix: '+', label: 'Years in production' },
+    { value: 2, suffix: '', label: 'Current roles' },
   ]
   return (
     <section id="top" aria-labelledby="hero-title" className="relative overflow-hidden pb-16 pt-28 sm:pt-32 lg:pb-24">
@@ -23,9 +24,9 @@ export function Hero() {
             <span className="dot-live text-ink" aria-hidden />
             {profile.role} — {profile.location}
           </p>
-          <h1 id="hero-title" className="letters-load display mt-7">
-            <SplitChars text="Ikram" className="block" />
-            <SplitChars text="Zafar." offset={5} className="block text-muted" />
+          <h1 id="hero-title" className="letters-load display-hero mt-7 whitespace-nowrap lg:whitespace-normal">
+            <SplitChars text="Ikram" className="lg:block" />{' '}
+            <SplitChars text="Zafar." offset={5} className="text-muted lg:block" />
           </h1>
           <p className="after-intro mt-8 max-w-[30rem] text-lg leading-relaxed text-ink-2 sm:text-xl" style={d(900)}>
             {profile.pitch}
@@ -43,7 +44,9 @@ export function Hero() {
             {stats.map((s) => (
               <div key={s.label} className="flex flex-col-reverse">
                 <dt className="mt-1 text-xs leading-snug text-muted sm:text-sm">{s.label}</dt>
-                <dd className="text-3xl font-semibold tracking-[-0.04em] sm:text-4xl">{s.value}</dd>
+                <dd className="text-3xl font-semibold tracking-[-0.04em] sm:text-4xl">
+                  <Odometer value={s.value} suffix={s.suffix} />
+                </dd>
               </div>
             ))}
           </dl>

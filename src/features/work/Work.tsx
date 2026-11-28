@@ -2,6 +2,8 @@ import { categories, host, shownProjects, type Project } from '@/content/project
 import { SectionHead } from '@/shared/ui/SectionHead'
 import { Swap } from '@/shared/ui/Swap'
 import { ArrowUpRight } from '@/shared/ui/icons'
+import { TechIcon } from '@/shared/ui/TechIcon'
+import { filterIcons } from './filterIcons'
 import { Devices } from './Devices'
 import { WorkFilter } from './WorkFilter'
 
@@ -39,7 +41,8 @@ function Feature({ project, index }: { project: Project; index: number }) {
         <p className="mt-4 max-w-sm text-lg text-ink-2">{project.line}</p>
         <ul className="mt-6 flex flex-wrap gap-1.5" aria-label="Built with">
           {project.stack.map((s) => (
-            <li key={s} className="chip">
+            <li key={s} className="chip gap-1.5 normal-case tracking-normal">
+              <TechIcon name={s} />
               {s}
             </li>
           ))}
@@ -77,7 +80,7 @@ export function Work() {
     <section id="work" aria-labelledby="work-title" className="bg-paper py-24 sm:py-32">
       <SectionHead index="03" label="Selected work" id="work-title" title="Live, in production." aside={<p>{shownProjects.length} sites I designed and built. Every one is a click away.</p>} />
       <div className="shell">
-        <WorkFilter categories={categories} total={shownProjects.length} />
+        <WorkFilter categories={categories} total={shownProjects.length} icons={filterIcons} />
         <div id="work-list" className="mt-10">
           <ol>
             {featured.map((p, i) => (

@@ -22,7 +22,7 @@ export default function HomePage() {
     <>
       <BrandSprite names={[...stack, ...profile.socials.map((s) => s.icon)]} />
       <Console data={consoleData} checks={bootChecks} />
-      <SiteHeader brand={<HeaderBrand />} nav={<HeaderNav />} actions={<ConsoleButton label="Terminal" compact />} />
+      <SiteHeader brand={<HeaderBrand />} nav={<HeaderNav />} actions={<span className="hidden sm:inline-flex"><ConsoleButton label="Terminal" compact /></span>} />
       <main id="main" tabIndex={-1} className="outline-none">
         <Hero />
         <StackMarquee />

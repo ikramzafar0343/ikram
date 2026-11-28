@@ -1,6 +1,7 @@
 @import 'tailwindcss';
 @import './motion.css';
 @import './effects.css';
+@import './interactions.css';
 
 /* Black & white system: one ink, one paper, a disciplined grey ramp. Emphasis comes from contrast and motion. */
 @theme {
@@ -113,6 +114,18 @@
     font-size: clamp(4.2rem, 12vw, 11.5rem);
     line-height: 0.88;
     letter-spacing: -0.055em;
+  }
+  /* Hero name: one line on phones and tablets (fits "Ikram Zafar." to the width), two huge lines on desktop. */
+  .display-hero {
+    font-size: 13.2vw;
+    line-height: 0.9;
+    letter-spacing: -0.055em;
+  }
+  @media (min-width: 64rem) {
+    .display-hero {
+      font-size: clamp(7rem, 12vw, 11.5rem);
+      line-height: 0.88;
+    }
   }
   .title-xl {
     font-size: clamp(2.6rem, 7.4vw, 6.75rem);

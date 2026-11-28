@@ -17,6 +17,7 @@ export function Console({ data, checks }: Props) {
   const [open, setOpen] = useState(false)
   const [leaving, setLeaving] = useState(false)
   const [value, setValue] = useState('')
+  const [pressed, setPressed] = useState(false)
   const history = useRef<string[]>([])
   const cursor = useRef(-1)
   const inputRef = useRef<HTMLInputElement>(null)
@@ -107,8 +108,18 @@ export function Console({ data, checks }: Props) {
 
   const onSubmit = (e: FormEvent) => {
     e.preventDefault()
-    execute(value)
+    const typed = value
     setValue('')
+    if (typed.trim() || open) {
+      execute(typed)
+      return
+    }
+    // Empty prompt during boot: show the Enter key going down, then open the site.
+    setPressed(true)
+    window.setTimeout(() => {
+      setPressed(false)
+      execute('')
+    }, 160)
   }
 
   const onKeyDown = (e: KeyboardEvent<HTMLInputElement>) => {
@@ -144,9 +155,11 @@ export function Console({ data, checks }: Props) {
             ikram@portfolio — zsh
           </h2>
           <kbd className="hidden rounded border border-night-line px-1.5 py-0.5 text-[0.65rem] text-night-muted sm:inline">⌘K</kbd>
-          <button type="button" onClick={close} className="rounded-full bg-paper px-3.5 py-1.5 font-sans text-xs font-semibold text-ink transition-transform active:scale-95">
-            {open ? 'Close' : 'Launch site →'}
-          </button>
+          {open ? (
+            <button type="button" onClick={close} className="rounded-full bg-paper px-3.5 py-1.5 font-sans text-xs font-semibold text-ink transition-transform active:scale-95">
+              Close
+            </button>
+          ) : null}
         </div>
 
         <div ref={bodyRef} className="flex-1 overflow-y-auto px-5 py-5 leading-relaxed sm:px-7" data-lenis-prevent onClick={() => inputRef.current?.focus()}>
@@ -179,9 +192,19 @@ export function Console({ data, checks }: Props) {
               autoCapitalize="off"
               spellCheck={false}
               enterKeyHint="go"
-              placeholder="type help — or press Enter to launch"
+              placeholder="type help, or press Enter"
               className="min-w-0 flex-1 bg-transparent text-paper caret-paper outline-none placeholder:text-night-muted/70"
             />
+            {open ? null : (
+              <button
+                type="submit"
+                data-pressed={pressed ? '' : undefined}
+                aria-label="Enter — open the site"
+                className="enter-key enter-ready inline-flex min-h-11 shrink-0 items-center gap-2 rounded-lg bg-paper px-4 font-sans text-sm font-semibold text-ink"
+              >
+                Enter <span aria-hidden>↵</span>
+              </button>
+            )}
           </form>
         </div>
 

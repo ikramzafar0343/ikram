@@ -29,8 +29,7 @@ export function BootLines({ checks }: { checks: ReadonlyArray<readonly [string, 
         ))}
       </ul>
       <p className="term-line pt-2 text-night-muted" style={{ '--i': checks.length } as CSSProperties}>
-        Ready. Press <kbd className="rounded bg-night-3 px-1.5 py-0.5 text-paper">Enter</kbd> to launch the site, or type{' '}
-        <span className="text-paper">help</span> to explore from here.
+        Press <kbd className="rounded bg-night-3 px-1.5 py-0.5 text-paper">Enter ↵</kbd> to open the site, or type <span className="text-paper">help</span> to explore.
       </p>
     </div>
   )

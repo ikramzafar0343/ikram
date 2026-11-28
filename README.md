@@ -8,11 +8,12 @@ One-page portfolio built on Next.js 16 (App Router, static export), React 19, st
 |---|---|
 | Boot terminal | A typed boot sequence opens the site. You can type real commands, or press Enter / "Launch site" to curtain-wipe into the page. Shown once per session. |
 | Console | ⌘/Ctrl+K, the backtick key, or the Terminal buttons reopen it. Commands: help, about, work, open <name>, experience, skills, contact, email, cv, clear, exit. Tab completes, ↑/↓ recalls history, and tappable chips cover mobile. |
-| Hero | Letter-by-letter masked name, a monochrome portrait wrapped by an animated ribbon (front and back layers), a floating "live build" code card. |
+| Header | The owner's handwritten signature (traced to SVG), written on from left to right with a drawn swoosh. |
+| Hero | Letter-by-letter masked name (one line on phones), a monochrome portrait wrapped by an animated ribbon, a floating code card and odometer stats that roll up from 0. |
 | Stack | Real monochrome tech logos on a marquee (Simple Icons, CC0). |
-| Services | Four reference-style cards in black, white and greys, with line-drawn SVG symbols and an animated featured illustration. |
-| Work | 11 live sites. Each shows a desktop browser mockup revealed through an expanding mask, a category filter and a **Live demo** button. A phone mockup appears automatically for any project whose `mobile: true` is set and whose `public/projects/<slug>-mobile.webp` exists. |
-| Process | AnimatedPath-style dashed curve with a looping light trail through four steps, each with a drawn line illustration. |
+| Services | Four reference-style cards. On hover (or in view on touch screens) the light cards flood to black and reveal their own animated illustration. |
+| Work | 11 live sites. Each mockup scrolls the site's full-length capture on hover/focus. Includes icon filter chips, real stack logos and a **Live demo** button. |
+| Process | AnimatedPath-style dashed curve with a looping light trail through four steps, on desktop and as an S-curve on mobile. |
 | Experience | "Less noise. More shipped." fills from outline to solid on scroll. MdmHost (Full Stack Developer) and GreenTech Agency (Director) are shown as current roles, followed by the earlier timeline. |
 | Contact | Masked headline, a paper plane on a drawn flight path, a validated form (FormSubmit) and brand-icon social links. |
 
