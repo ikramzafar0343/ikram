@@ -24,17 +24,16 @@ export function Services() {
           const featured = s.key === 'web'
           return (
             <li key={s.key} data-reveal style={{ '--d': `${i * 90}ms` } as CSSProperties}>
-              <article
+              <Link
+                href={pageHref(s.key)}
                 data-draw
-                className={`svc-card group relative flex h-full min-h-[24rem] flex-col overflow-hidden rounded-[1.75rem] p-6 outline-none transition-transform duration-700 ease-[var(--ease-out-expo)] hover:-translate-y-2 focus-within:ring-2 focus-within:ring-ink sm:min-h-[27rem] sm:p-7 ${
+                className={`svc-card group relative flex h-full min-h-[24rem] cursor-pointer flex-col overflow-hidden rounded-[1.75rem] p-6 outline-none transition-transform duration-700 ease-[var(--ease-out-expo)] hover:-translate-y-2 focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2 sm:min-h-[27rem] sm:p-7 ${
                   featured ? 'on-night bg-night text-paper' : `text-ink ${skins[(i - 1) % skins.length]}`
                 }`}
               >
                 {featured ? null : <span className="svc-flood absolute inset-0 bg-night" aria-hidden />}
                 <h3 className={`relative z-10 max-w-[12ch] text-2xl leading-[1.05] tracking-[-0.035em] ${featured ? '' : 'svc-title'}`}>
-                  <Link href={pageHref(s.key)} className="outline-none after:absolute after:inset-0 after:z-20">
-                    {s.title}
-                  </Link>
+                  {s.title}
                 </h3>
 
                 {featured ? (
@@ -52,7 +51,7 @@ export function Services() {
                   <p className={`max-w-[22ch] text-sm leading-relaxed ${featured ? 'text-night-muted' : 'svc-text text-ink-2'}`}>{s.text}</p>
                   <span className={`font-mono text-xs opacity-60 ${featured ? '' : 'svc-title'}`}>0{i + 1}</span>
                 </div>
-              </article>
+              </Link>
             </li>
           )
         })}

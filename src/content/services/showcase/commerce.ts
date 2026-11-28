@@ -1,7 +1,9 @@
 import type { Showcase } from '../types'
+import { commerceDash } from './commerceDash'
 
 export const commerceShowcase: Showcase = {
   hero: { status: 'Order #1042 paid', meta: 'Stripe · just now', track: ['Cart', 'Checkout', 'Paid'], statLabel: 'Checkout', statValue: '3 steps' },
+  request: { title: 'Faster checkout for a store', meta: 'E-commerce · Remote' },
   journey: [
     { title: ['Store', 'audit'], icon: 'search', tag: 'Day 1', text: 'We review your products, current store and analytics to find where shoppers drop off and what slows the site down.' },
     { title: ['Catalogue', 'setup'], icon: 'box', tag: 'Week 1', text: 'Products, variants, collections and filters are structured so shoppers find things fast and search engines understand them.' },
@@ -12,34 +14,7 @@ export const commerceShowcase: Showcase = {
     { title: ['SEO &', 'speed'], icon: 'gauge', tag: 'Pre-launch', text: 'Product schema, clean URLs, image optimisation and redirects from your old store so rankings carry over.' },
     { title: ['Launch', '& grow'], icon: 'rocket', tag: 'Go-live', text: 'Go-live with order alerts and analytics, then small monthly improvements based on what the data shows.' },
   ],
-  dashboard: {
-    app: 'store.admin',
-    title: 'Store performance',
-    subtitle: 'Orders, revenue and conversion for a sample online store.',
-    status: 'Checkout healthy',
-    nav: ['Overview', 'Orders', 'Products', 'Discounts', 'Customers'],
-    kpis: [
-      { label: 'Orders', values: ['214', '936', '11,480'] },
-      { label: 'Revenue', values: ['$9.8k', '$41.3k', '$512k'] },
-      { label: 'Conversion', values: ['2.9%', '3.2%', '3.4%'], bar: [29, 32, 34] },
-      { label: 'Avg. order', values: ['$46', '$44', '$45'] },
-      { label: 'Returning', values: ['31%', '34%', '38%'], bar: [31, 34, 38] },
-      { label: 'Low stock', values: ['6', '14', '14'] },
-    ],
-    chartLabel: 'Revenue',
-    series: [
-      [8, 11, 9, 14, 13, 17, 21, 18, 16, 22, 25, 23],
-      [30, 34, 31, 42, 45, 41, 52, 55, 49, 61, 66, 72],
-      [140, 150, 180, 170, 220, 260, 240, 300, 340, 330, 390, 460],
-    ],
-    radar: { labels: ['Speed', 'Conversion', 'Retention', 'AOV', 'Reviews'], values: [0.9, 0.7, 0.66, 0.78, 0.85] },
-    activity: [
-      ['10:04', 'Order #1042 paid with Apple Pay'],
-      ['09:47', 'Discount SPRING10 used 18 times today'],
-      ['09:30', 'Stock alert: Classic Tee (M) below 5'],
-      ['08:58', 'Refund issued for order #1031'],
-    ],
-  },
+  dashboard: commerceDash,
   story: {
     channel: '#store-launch',
     ask: 'Shoppers keep leaving at checkout. Can we make it shorter before the sale weekend?',

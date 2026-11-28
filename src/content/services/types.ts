@@ -6,7 +6,32 @@ export type JourneyStep = { title: readonly [string, string]; icon: DeliverableI
 
 /** Three values per metric, one per time range: [7D, 1M, ALL]. */
 export type Ranged = readonly [string, string, string]
-export type Kpi = { label: string; values: Ranged; /** 0–100 fill for an optional bar. */ bar?: readonly [number, number, number] }
+export type Kpi = { label: string; values: Ranged; delta: Ranged; /** Sparkline points, any scale. */ spark: readonly number[] }
+type Three<T> = readonly [T, T, T]
+export type MainChart = { label: string; labels: Three<readonly string[]>; series: Three<readonly number[]> }
+
+export type DashPanels =
+  | { kind: 'web'; retention: ReadonlyArray<readonly number[]>; customers: ReadonlyArray<readonly [name: string, plan: string, mrr: string, status: string]> }
+  | {
+      kind: 'commerce'
+      funnel: ReadonlyArray<readonly [stage: string, value: number]>
+      products: ReadonlyArray<readonly [name: string, sold: string, revenue: string, icon: DeliverableIcon]>
+      orders: ReadonlyArray<readonly [id: string, customer: string, total: string, status: string]>
+    }
+  | {
+      kind: 'hosting'
+      nodes: ReadonlyArray<readonly [name: string, cpu: number, ram: number, disk: number]>
+      plans: ReadonlyArray<readonly [plan: string, count: number]>
+      queue: ReadonlyArray<readonly [service: string, step: number]>
+      logs: readonly string[]
+    }
+  | {
+      kind: 'ai'
+      convo: { q: string; a: string; sources: readonly string[]; confidence: number }
+      intents: ReadonlyArray<readonly [intent: string, share: number]>
+      /** One character per eval: "p" pass, "f" fail. */
+      evals: string
+    }
 
 /** Sample dashboard shown as an illustration (clearly labelled as example data). */
 export type Dashboard = {
@@ -14,12 +39,10 @@ export type Dashboard = {
   title: string
   subtitle: string
   status: string
-  nav: readonly string[]
+  nav: ReadonlyArray<readonly [label: string, icon: DeliverableIcon]>
   kpis: readonly Kpi[]
-  chartLabel: string
-  /** 12 points per range, any scale. */
-  series: readonly [readonly number[], readonly number[], readonly number[]]
-  radar: { labels: readonly string[]; values: readonly number[] }
+  main: MainChart
+  panels: DashPanels
   activity: ReadonlyArray<readonly [time: string, text: string]>
 }
 
@@ -37,7 +60,10 @@ export type Story = {
 /** Floating cards around the hero illustration. */
 export type HeroCards = { status: string; meta: string; track: readonly [string, string, string]; statLabel: string; statValue: string }
 
-export type Showcase = { hero: HeroCards; journey: readonly JourneyStep[]; dashboard: Dashboard; story: Story }
+/** Card text for the photo section: the kind of request this service usually starts with. */
+export type RequestCard = { title: string; meta: string }
+
+export type Showcase = { hero: HeroCards; request: RequestCard; journey: readonly JourneyStep[]; dashboard: Dashboard; story: Story }
 export type Deliverable = { title: string; text: string; icon: DeliverableIcon }
 export type DeliverableIcon = 'layout' | 'api' | 'auth' | 'chart' | 'cart' | 'card' | 'box' | 'server' | 'shield' | 'gauge' | 'spark' | 'search' | 'chat' | 'plug' | 'code' | 'rocket'
 
@@ -53,8 +79,8 @@ export type ServicePage = {
   description: string
   /** Answer-first summary (40–60 words). Quoted by answer engines; marked speakable. */
   answer: string
-  /** "At a glance" facts — short, scannable, self-contained. */
-  facts: ReadonlyArray<readonly [label: string, value: string]>
+  /** "At a glance": who it suits, what ships, and the stack (rendered with logos). Working style is shared. */
+  glance: { bestFor: string; youGet: readonly string[]; stack: readonly string[] }
   deliverables: readonly Deliverable[]
   showcase: Showcase
   /** Brand icon keys / labels for the stack row. */

@@ -22,11 +22,12 @@ export const profile = {
 } as const
 
 /** On the home page links are in-page anchors; elsewhere they point back to "/#section" (Services → hub page). */
-export const navHref = (href: string, base: '' | '/') => (base === '' ? href : href === '#services' ? '/services/' : `/${href}`)
+/** Section links resolve to the home page from subpages; page links ("/services/") stay as they are. */
+export const navHref = (href: string, base: '' | '/') => (href.startsWith('#') && base === '/' ? `/${href}` : href)
 
 export const navItems = [
   { label: 'Work', href: '#work' },
-  { label: 'Services', href: '#services' },
+  { label: 'Services', href: '/services/' },
   { label: 'Process', href: '#process' },
   { label: 'Experience', href: '#experience' },
   { label: 'Contact', href: '#contact' },

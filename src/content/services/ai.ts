@@ -11,12 +11,11 @@ export const aiService: ServicePage = {
     'Add useful AI to your product: AI search, plan finders, recommendations and assistants built into your website or SaaS, with guardrails and measured results.',
   answer:
     'I add AI features to existing websites and SaaS products where they genuinely help users: natural-language search, plan and product finders, recommendations and support assistants. Each feature is connected to your own data, given clear guardrails and measured, so it saves time instead of adding noise.',
-  facts: [
-    ['Best for', 'Products with real data and repetitive questions or choices for users'],
-    ['You get', 'An AI feature in your product, connected to your data, with guardrails'],
-    ['Core stack', 'Next.js, Node.js, Python, LLM APIs, vector search'],
-    ['Working style', 'Remote from Lahore, Pakistan, with clients in the US, UK and UAE'],
-  ],
+  glance: {
+    bestFor: 'Products with real data and repetitive questions or choices for users',
+    youGet: ['AI feature in your product', 'Connected to your data', 'Guardrails & citations', 'Quality tracking'],
+    stack: ['Next.js', 'Node.js', 'Python', 'LLM APIs', 'Vector search'],
+  },
   deliverables: [
     { icon: 'search', title: 'AI search', text: 'Ask in plain language, get answers from your own content.' },
     { icon: 'spark', title: 'Finders & recommendations', text: 'Guide users to the right plan or product from a short brief.' },

@@ -49,9 +49,12 @@ const visible = (pg, sel) => pg.evaluate((s) => { const el = document.querySelec
   const moved = await frame.locator('img').evaluate((el) => new DOMMatrix(getComputedStyle(el).transform).m42)
   check(moved < -50, `hovering a mockup scrolls the site capture (${Math.round(moved)}px)`)
   await pg.locator('#services').scrollIntoViewIfNeeded()
-  await pg.locator('#services article').nth(1).hover(); await pg.waitForTimeout(900)
+  await pg.locator('#services .svc-card').nth(1).hover(); await pg.waitForTimeout(900)
   const flood = await pg.locator('#services .svc-flood').first().evaluate((el) => new DOMMatrix(getComputedStyle(el).transform).d)
   check(flood > 0.95, 'service card floods to black on hover')
+  const cardHrefs = await pg.locator('#services a.svc-card').evaluateAll((els) => els.map((a) => a.getAttribute('href')))
+  check(cardHrefs.length === 4 && cardHrefs.every((h) => h?.startsWith('/services/')), `every service card is a link (${cardHrefs.join(' ')})`)
+  check((await pg.locator('header nav a', { hasText: 'Services' }).getAttribute('href')) === '/services/', 'header Services link opens the services page')
 
   await pg.locator('#contact form button[type="submit"]').click(); await pg.waitForTimeout(300)
   check((await pg.evaluate(() => document.activeElement?.id)) === 'c-name', 'empty form focuses the first error')

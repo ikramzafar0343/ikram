@@ -1,13 +1,43 @@
-import type { CSSProperties } from 'react'
+import type { ReactNode } from 'react'
 import type { Dashboard } from '@/content/services/types'
 import { SectionHead } from '@/shared/ui/SectionHead'
-import { LineChart, Radar } from './dashCharts'
+import { CommercePanels, WebPanels } from './dashPanelsA'
+import { AiPanels, HostingPanels } from './dashPanelsB'
+import { deliverableIcons } from './deliverableIcons'
+import { KpiCard } from './dashWidgets'
 
 const RANGES = ['7D', '1M', 'ALL'] as const
 
+function Segmented({ name, label, items, initial }: { name: string; label: string; items: readonly string[]; initial: number }) {
+  return (
+    <div role="radiogroup" aria-label={label} className="seg">
+      {items.map((t, i) => (
+        <span key={t} className="contents">
+          <input type="radio" name={name} id={`${name}-${i}`} className={`sr-only ${name === 'dash-tab' ? 'tab' : 'rng'}${i}`} defaultChecked={i === initial} />
+          <label htmlFor={`${name}-${i}`}>{t}</label>
+        </span>
+      ))}
+    </div>
+  )
+}
+
+function Body({ data }: { data: Dashboard }): ReactNode {
+  const p = data.panels
+  switch (p.kind) {
+    case 'web':
+      return <WebPanels p={p} main={data.main} />
+    case 'commerce':
+      return <CommercePanels p={p} main={data.main} />
+    case 'hosting':
+      return <HostingPanels p={p} main={data.main} />
+    case 'ai':
+      return <AiPanels p={p} main={data.main} />
+  }
+}
+
 /**
- * Sample dashboard (clearly labelled example data). Tabs and time ranges are real radio controls,
- * switched with CSS only (see .dash rules in service-ui.css), so no extra JavaScript ships.
+ * Sample dashboard, a different layout per service (clearly labelled example data). Tabs and time ranges
+ * are real radio controls switched with CSS only (see .dash rules in service-ui.css).
  */
 export function DashboardShowcase({ data }: { data: Dashboard }) {
   return (
@@ -16,89 +46,64 @@ export function DashboardShowcase({ data }: { data: Dashboard }) {
       <div className="shell">
         <div data-observe className="dash on-night relative rounded-[1.75rem] bg-night p-1.5 text-paper shadow-[0_60px_120px_-50px_rgba(0,0,0,0.6)] sm:p-2">
           <span className="dash-glow" aria-hidden />
-          <div className="grid overflow-hidden rounded-[1.4rem] bg-night-2 md:grid-cols-[13rem_minmax(0,1fr)]">
-            <aside className="hidden border-r border-night-line p-5 md:block" aria-hidden>
-              <p className="flex items-center gap-2 font-semibold">
+          <div className="grid overflow-hidden rounded-[1.4rem] bg-night-2 lg:grid-cols-[12.5rem_minmax(0,1fr)]">
+            <aside className="hidden border-r border-night-line p-4 lg:flex lg:flex-col" aria-hidden>
+              <p className="flex items-center gap-2 px-2 text-sm font-semibold">
                 <span className="grid size-7 place-items-center rounded-lg bg-paper text-xs font-bold text-ink">{data.app.charAt(0).toUpperCase()}</span>
                 {data.app}
               </p>
-              <ul className="mt-8 space-y-1 text-sm">
-                {data.nav.map((n, i) => (
-                  <li key={n} className={`flex items-center justify-between rounded-lg px-3 py-2 ${i === 0 ? 'bg-night-3 text-paper' : 'text-night-muted'}`}>
+              <ul className="mt-7 space-y-0.5 text-sm">
+                {data.nav.map(([n, icon], i) => (
+                  <li key={n} className={`flex items-center gap-2.5 rounded-lg px-2.5 py-2 ${i === 0 ? 'bg-night-3 text-paper' : 'text-night-muted'}`}>
+                    <span className="size-4 shrink-0" data-draw>
+                      {deliverableIcons[icon]}
+                    </span>
                     {n}
-                    {i === 2 ? <span className="rounded-full border border-night-line px-1.5 text-[0.6rem]">New</span> : null}
                   </li>
                 ))}
               </ul>
+              <div className="mt-auto rounded-xl border border-night-line p-3 text-xs text-night-muted">
+                <p className="text-paper">Sample workspace</p>
+                <p className="mt-1">Example data for this demo.</p>
+              </div>
             </aside>
 
-            <div className="min-w-0 p-5 sm:p-7">
-              <div className="flex flex-wrap items-center justify-between gap-3 text-xs text-night-muted">
-                <span aria-hidden>
-                  Dashboard / <span className="text-paper">Overview</span>
+            <div className="min-w-0 p-4 sm:p-6">
+              <div className="flex items-center gap-3 border-b border-night-line pb-4" aria-hidden>
+                <span className="flex min-w-0 flex-1 items-center gap-2 rounded-lg border border-night-line px-3 py-2 text-xs text-night-muted">
+                  <span className="size-3.5 shrink-0" data-draw>{deliverableIcons.search}</span>
+                  <span className="truncate">Search…</span>
+                  <span className="ml-auto rounded border border-night-line px-1.5 font-mono text-[0.6rem] max-sm:hidden">⌘K</span>
                 </span>
-                <span className="flex items-center gap-2">
-                  <span className="dot-live text-paper" aria-hidden />
+                <span className="flex items-center gap-2 text-xs text-night-muted max-sm:hidden">
+                  <span className="dot-live text-paper" />
                   {data.status}
                 </span>
+                <span className="grid size-8 shrink-0 place-items-center rounded-full bg-paper text-[0.65rem] font-bold text-ink">AK</span>
               </div>
-              <h3 className="mt-5 text-2xl tracking-[-0.03em] sm:text-3xl">{data.title}</h3>
-              <p className="mt-1 text-sm text-night-muted">{data.subtitle}</p>
 
-              <div className="mt-6 flex flex-wrap items-center justify-between gap-3">
-                <div role="radiogroup" aria-label="View" className="seg">
-                  {['Overview', 'Activity'].map((t, i) => (
-                    <span key={t} className="contents">
-                      <input type="radio" name="dash-tab" id={`dash-tab-${i}`} className={`sr-only tab${i}`} defaultChecked={i === 0} />
-                      <label htmlFor={`dash-tab-${i}`}>{t}</label>
-                    </span>
-                  ))}
+              <div className="mt-5 flex flex-wrap items-end justify-between gap-4">
+                <div>
+                  <h3 className="text-2xl tracking-[-0.03em] sm:text-3xl">{data.title}</h3>
+                  <p className="mt-1 text-sm text-night-muted">{data.subtitle}</p>
                 </div>
-                <div role="radiogroup" aria-label="Time range" className="seg">
-                  {RANGES.map((r, i) => (
-                    <span key={r} className="contents">
-                      <input type="radio" name="dash-range" id={`dash-range-${i}`} className={`sr-only rng${i}`} defaultChecked={i === 2} />
-                      <label htmlFor={`dash-range-${i}`}>{r}</label>
-                    </span>
-                  ))}
+                <div className="flex flex-wrap gap-2">
+                  <Segmented name="dash-tab" label="View" items={['Overview', 'Activity']} initial={0} />
+                  <Segmented name="dash-range" label="Time range" items={RANGES} initial={2} />
                 </div>
               </div>
 
-              <div className="panel0 mt-6">
-                <dl className="grid grid-cols-2 gap-2.5 lg:grid-cols-3">
-                  {data.kpis.map((k, i) => (
-                    <div key={k.label} className="kpi rounded-xl border border-night-line bg-night p-4" style={{ '--k': `${i * 90}ms` } as CSSProperties}>
-                      <dt className="text-xs text-night-muted">{k.label}</dt>
-                      <dd className="mt-1.5 overflow-hidden text-xl font-semibold tracking-[-0.03em] sm:text-2xl">
-                        {k.values.map((v, j) => (
-                          <span key={j} className={`v rg rg${j}`}>
-                            {v}
-                          </span>
-                        ))}
-                      </dd>
-                      {k.bar ? (
-                        <span className="mt-3 block h-1 overflow-hidden rounded-full bg-night-3" aria-hidden>
-                          <span className="bar block h-full origin-left rounded-full bg-paper" style={{ '--b0': k.bar[0] / 100, '--b1': k.bar[1] / 100, '--b2': k.bar[2] / 100 } as CSSProperties} />
-                        </span>
-                      ) : null}
-                    </div>
-                  ))}
-                </dl>
-                <div className="mt-2.5 grid gap-2.5 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
-                  <div className="rounded-xl border border-night-line bg-night p-4 sm:p-5">
-                    <p className="text-sm text-night-muted">{data.chartLabel}</p>
-                    <div className="mt-4">
-                      <LineChart series={data.series} />
-                    </div>
-                  </div>
-                  <div className="rounded-xl border border-night-line bg-night p-4 sm:p-5">
-                    <p className="text-sm text-night-muted">Health score</p>
-                    <Radar radar={data.radar} />
-                  </div>
-                </div>
+              <dl className="mt-5 grid grid-cols-2 gap-2.5 xl:grid-cols-4">
+                {data.kpis.map((k, i) => (
+                  <KpiCard key={k.label} kpi={k} i={i} />
+                ))}
+              </dl>
+
+              <div className="panel0 mt-2.5">
+                <Body data={data} />
               </div>
 
-              <ol className="panel1 mt-6 divide-y divide-night-line rounded-xl border border-night-line bg-night">
+              <ol className="panel1 mt-2.5 divide-y divide-night-line rounded-xl border border-night-line bg-night">
                 {data.activity.map(([t, text]) => (
                   <li key={t} className="flex gap-4 p-4 text-sm">
                     <span className="font-mono text-night-muted">{t}</span>

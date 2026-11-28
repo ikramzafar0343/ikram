@@ -1,7 +1,9 @@
 import type { Showcase } from '../types'
+import { hostingDash } from './hostingDash'
 
 export const hostingShowcase: Showcase = {
   hero: { status: 'Service provisioned', meta: 'WHMCS · 38s', track: ['Order', 'Provision', 'Active'], statLabel: 'Server load', statValue: '0.42' },
+  request: { title: 'WHMCS upgrade flow', meta: 'Hosting · Remote' },
   journey: [
     { title: ['Platform', 'audit'], icon: 'search', tag: 'Day 1', text: 'I review your WHMCS setup, products, servers and support tickets to see where time and money are being lost.' },
     { title: ['Plans &', 'pricing'], icon: 'chart', tag: 'Week 1', text: 'Plan pages and comparison tables that make the right package obvious, with billing cycles that match your products.' },
@@ -12,34 +14,7 @@ export const hostingShowcase: Showcase = {
     { title: ['Staging', 'tests'], icon: 'code', tag: 'Pre-launch', text: 'Every module runs against a staging WHMCS and test servers before a single live customer is touched.' },
     { title: ['Go-live &', 'monitor'], icon: 'gauge', tag: 'Go-live', text: 'Gradual rollout with alerts on failed provisioning, usage spikes and renewals, plus a rollback plan.' },
   ],
-  dashboard: {
-    app: 'panel.host',
-    title: 'Hosting operations',
-    subtitle: 'Services, servers and renewals for a sample hosting brand.',
-    status: 'All nodes online',
-    nav: ['Overview', 'Services', 'Servers', 'Invoices', 'Tickets'],
-    kpis: [
-      { label: 'Active services', values: ['1,906', '1,948', '1,948'] },
-      { label: 'New orders', values: ['38', '164', '2,310'] },
-      { label: 'Auto-provisioned', values: ['100%', '99.4%', '98.9%'], bar: [100, 99, 98] },
-      { label: 'Avg. server load', values: ['0.42', '0.47', '0.51'], bar: [42, 47, 51] },
-      { label: 'Renewals due', values: ['57', '212', '212'] },
-      { label: 'Open tickets', values: ['4', '19', '19'] },
-    ],
-    chartLabel: 'Orders',
-    series: [
-      [4, 6, 5, 7, 6, 9, 8, 7, 10, 9, 12, 11],
-      [18, 22, 20, 27, 25, 31, 29, 34, 33, 38, 36, 41],
-      [90, 110, 130, 125, 160, 180, 175, 210, 240, 235, 270, 300],
-    ],
-    radar: { labels: ['Uptime', 'Provisioning', 'Renewals', 'Support', 'Security'], values: [0.97, 0.95, 0.8, 0.76, 0.9] },
-    activity: [
-      ['11:20', 'Reseller account created on node de-02'],
-      ['11:02', 'Plan upgrade: Starter → Pro (prorated)'],
-      ['10:41', 'Backup completed on 3 nodes'],
-      ['10:15', 'Suspended 2 overdue services'],
-    ],
-  },
+  dashboard: hostingDash,
   story: {
     channel: '#hosting-ops',
     ask: 'Customers open a ticket every time they want to upgrade their plan. Can that be automatic?',

@@ -11,12 +11,11 @@ export const webService: ServicePage = {
     'Custom web apps, SaaS dashboards and client portals built end to end with Next.js, Node.js and PostgreSQL — designed, deployed and maintained by Ikram Zafar.',
   answer:
     'I design and build custom web applications and SaaS products end to end: the interface, the API, the database and the deployment. Typical projects are dashboards, client portals and booking or ordering systems, built with Next.js, TypeScript, Node.js and PostgreSQL, and handed over with documentation and monitoring.',
-  facts: [
-    ['Best for', 'Startups and businesses that need a product, portal or internal tool built properly'],
-    ['You get', 'Production web app, admin area, API, database and deployment'],
-    ['Core stack', 'Next.js, React, TypeScript, Node.js, PostgreSQL'],
-    ['Working style', 'Remote from Lahore, Pakistan, with clients in the US, UK and UAE'],
-  ],
+  glance: {
+    bestFor: 'Startups and businesses that need a product, portal or internal tool built properly',
+    youGet: ['Production web app', 'Admin area', 'API & database', 'Deployment & monitoring'],
+    stack: ['Next.js', 'React', 'TypeScript', 'Node.js', 'PostgreSQL'],
+  },
   deliverables: [
     { icon: 'layout', title: 'Product UI', text: 'Responsive, accessible screens built from your flows, not a template.' },
     { icon: 'api', title: 'APIs & integrations', text: 'Typed REST endpoints, webhooks and third-party services wired in.' },

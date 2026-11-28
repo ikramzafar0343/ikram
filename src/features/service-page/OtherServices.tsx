@@ -22,12 +22,10 @@ export function OtherServices({ current, heading = 'Other services.', index = '0
         <ul className={`grid gap-3 sm:grid-cols-2 ${list.length > 3 ? 'lg:grid-cols-4' : 'lg:grid-cols-3'}`}>
           {list.map((s) => (
             <li key={s.slug} data-reveal>
-              <article data-draw className="svc-card group relative flex h-full min-h-[22rem] flex-col overflow-hidden rounded-[1.75rem] bg-paper-2 p-7 text-ink transition-transform duration-700 ease-[var(--ease-out-expo)] focus-within:ring-2 focus-within:ring-ink hover:-translate-y-2">
+              <Link href={serviceHref(s)} data-draw className="svc-card group relative flex h-full min-h-[22rem] cursor-pointer flex-col overflow-hidden rounded-[1.75rem] bg-paper-2 p-7 text-ink outline-none transition-transform duration-700 ease-[var(--ease-out-expo)] hover:-translate-y-2 focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2">
                 <span className="svc-flood absolute inset-0 bg-night" aria-hidden />
                 <h3 className="svc-title relative z-10 max-w-[13ch] text-2xl leading-[1.05] tracking-[-0.035em]">
-                  <Link href={serviceHref(s)} className="outline-none after:absolute after:inset-0 after:z-20">
-                    {s.name}
-                  </Link>
+                  {s.name}
                 </h3>
                 <div className="svc-symbol drift pointer-events-none absolute -bottom-8 -right-10 size-64 opacity-[0.12]" aria-hidden>
                   {symbols[s.key]}
@@ -37,7 +35,7 @@ export function OtherServices({ current, heading = 'Other services.', index = '0
                   <span className="line-clamp-2">{s.h1}</span>
                   <ArrowRight size={16} className="shrink-0 transition-transform duration-500 group-hover:translate-x-1" />
                 </p>
-              </article>
+              </Link>
             </li>
           ))}
         </ul>

@@ -36,7 +36,7 @@ const check = (ok, name) => { console.log(`${ok ? 'PASS' : 'FAIL'}  ${name}`); i
       }
       // Reveal everything, then audit.
       await pg.evaluate(async () => { for (let y = 0; y < document.body.scrollHeight; y += 500) { window.scrollTo(0, y); await new Promise((r) => setTimeout(r, 60)) } })
-      await pg.waitForTimeout(1400)
+      await pg.waitForTimeout(2600)
       check(await pg.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), `${name} no horizontal overflow`)
       await pg.addScriptTag({ path: AXE })
       const v = await pg.evaluate(async () => (await window.axe.run({ runOnly: ['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa'] })).violations.map((x) => `${x.id}:${x.nodes.length}`))
@@ -56,6 +56,12 @@ const check = (ok, name) => { console.log(`${ok ? 'PASS' : 'FAIL'}  ${name}`); i
   await pg.goto(BASE + '/'); 
   const hrefs = await pg.evaluate(() => [...document.querySelectorAll('#services a')].map((a) => a.getAttribute('href')))
   check(['/services/', '/services/web-app-development/', '/services/ai-integration/'].every((h) => hrefs.includes(h)), `home services links ${hrefs.join(' ')}`)
+  await pg.goto(BASE + '/services/'); await pg.waitForTimeout(500)
+  const card = pg.locator('#more-title ~ ul a.svc-card').nth(2)
+  await card.scrollIntoViewIfNeeded(); await pg.waitForTimeout(700)
+  const box = await card.boundingBox()
+  await pg.mouse.click(box.x + box.width / 2, box.y + box.height * 0.6); await pg.waitForURL(/hosting-infrastructure/, { timeout: 5000 }).catch(() => {})
+  check(pg.url().endsWith('/services/hosting-infrastructure/'), `clicking the middle of a card opens its page (${pg.url()})`)
   const llms = await (await fetch(BASE + '/llms.txt')).text()
   check(llms.startsWith('# Ikram Zafar') && llms.includes('/services/ai-integration/'), 'llms.txt lists services')
   await b.close()

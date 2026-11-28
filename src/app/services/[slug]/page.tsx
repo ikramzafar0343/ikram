@@ -16,6 +16,7 @@ import { DashboardShowcase } from '@/features/service-page/DashboardShowcase'
 import { HeroArt } from '@/features/service-page/HeroArt'
 import { Journey } from '@/features/service-page/Journey'
 import { StoryWindows } from '@/features/service-page/StoryWindows'
+import { WorkWithMe } from '@/features/service-page/WorkWithMe'
 import { symbols } from '@/features/services/symbols'
 import { pageMetadata, personRef, webPageLd } from '../seo'
 
@@ -33,6 +34,7 @@ export default async function ServicePageRoute({ params }: Params) {
   const s = serviceBySlug((await params).slug)
   if (!s) notFound()
   const path = serviceHref(s)
+  const next = servicePages[(servicePages.indexOf(s) + 1) % servicePages.length] ?? s
   const url = `${profile.siteUrl}${path}`
   return (
     <>
@@ -48,11 +50,12 @@ export default async function ServicePageRoute({ params }: Params) {
         art={<HeroArt art={serviceArt[s.key]} cards={s.showcase.hero} />}
         pill={symbols[s.key]}
       />
-      <ServiceFacts facts={s.facts} />
+      <ServiceFacts glance={s.glance} />
       <ServiceDeliverables items={s.deliverables} />
       <Journey steps={s.showcase.journey} />
       <StoryWindows story={s.showcase.story} stack={s.stack} />
       <DashboardShowcase data={s.showcase.dashboard} />
+      <WorkWithMe request={s.showcase.request} next={{ name: next.name, href: serviceHref(next) }} />
       <RelatedWork slugs={s.related} />
       <section id="faq" aria-labelledby="faq-title" className="shell relative overflow-x-clip py-20 sm:py-28">
         <Ribbon variant="hook" width={26} className="absolute -right-6 top-10 w-56 max-sm:hidden sm:w-72" />

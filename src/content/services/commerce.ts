@@ -11,12 +11,11 @@ export const commerceService: ServicePage = {
     'Fast, conversion-focused online stores: custom storefronts, checkout, payments and admin built with Next.js, Node.js and Stripe, or on Shopify when it fits.',
   answer:
     'I build online stores that load fast and are easy to buy from: custom storefronts, product catalogues, cart and checkout, payments and the admin to run it all. I work with Next.js and Node.js for fully custom stores, and with Shopify when a hosted platform is the better fit for the business.',
-  facts: [
-    ['Best for', 'Brands launching or rebuilding a store that needs to feel premium and convert'],
-    ['You get', 'Storefront, product pages, cart, checkout, payments and an admin'],
-    ['Core stack', 'Next.js, Node.js, Stripe, MongoDB or PostgreSQL, Shopify'],
-    ['Working style', 'Remote from Lahore, Pakistan, with clients in the US, UK and UAE'],
-  ],
+  glance: {
+    bestFor: 'Brands launching or rebuilding a store that needs to feel premium and convert',
+    youGet: ['Storefront & product pages', 'Cart & checkout', 'Payments', 'Store admin'],
+    stack: ['Next.js', 'Node.js', 'Stripe', 'PostgreSQL', 'Shopify'],
+  },
   deliverables: [
     { icon: 'layout', title: 'Storefront', text: 'Brand-led home, collection and product pages that work on any phone.' },
     { icon: 'cart', title: 'Cart & checkout', text: 'Short, clear checkout with guest buying and saved carts.' },

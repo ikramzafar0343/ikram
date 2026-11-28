@@ -11,12 +11,11 @@ export const hostingService: ServicePage = {
     'Hosting websites, WHMCS modules, order systems and cPanel, CloudLinux and Windows server automation for hosting companies, built by a developer who runs one.',
   answer:
     'I build the software that hosting companies run on: marketing sites, order and checkout flows connected to WHMCS, custom WHMCS modules, and automation for cPanel/WHM, CloudLinux and Windows servers. I work on a hosting platform day to day, so the work is shaped by real provisioning, billing and support problems.',
-  facts: [
-    ['Best for', 'Hosting providers, resellers and VPS brands that outgrew off-the-shelf tools'],
-    ['You get', 'Hosting site, WHMCS-connected ordering, custom modules and server automation'],
-    ['Core stack', 'Next.js, WHMCS, PHP, cPanel/WHM, CloudLinux, Linux'],
-    ['Working style', 'Remote from Lahore, Pakistan, with clients in the US, UK and UAE'],
-  ],
+  glance: {
+    bestFor: 'Hosting providers, resellers and VPS brands that outgrew off-the-shelf tools',
+    youGet: ['Hosting website', 'WHMCS-connected ordering', 'Custom modules', 'Server automation'],
+    stack: ['Next.js', 'WHMCS', 'PHP', 'cPanel', 'CloudLinux', 'Linux'],
+  },
   deliverables: [
     { icon: 'layout', title: 'Hosting website', text: 'Plan pages, comparison tables and trial pages built to convert.' },
     { icon: 'cart', title: 'Order flow', text: 'Custom checkout and client area connected to WHMCS.' },

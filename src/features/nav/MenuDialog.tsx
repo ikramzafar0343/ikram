@@ -52,7 +52,7 @@ export function MenuDialog({ ref, onClosed, base }: Props) {
                 <li key={item.href} className="menu-item" style={{ '--i': i } as CSSProperties}>
                   <a
                     href={navHref(item.href, base)}
-                    onClick={base === '' ? (e) => go(e, item.href) : close}
+                    onClick={base === '' && item.href.startsWith('#') ? (e) => go(e, item.href) : close}
                     className="group flex items-baseline gap-4 py-1 text-[clamp(2.4rem,7vw,5.25rem)] font-semibold leading-[1.02] tracking-[-0.04em] transition-colors hover:text-night-muted sm:gap-6"
                   >
                     <span className="font-mono text-sm font-normal tracking-normal text-night-muted">0{i + 1}</span>
