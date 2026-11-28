@@ -34,7 +34,6 @@ export default async function ServicePageRoute({ params }: Params) {
   const s = serviceBySlug((await params).slug)
   if (!s) notFound()
   const path = serviceHref(s)
-  const next = servicePages[(servicePages.indexOf(s) + 1) % servicePages.length] ?? s
   const url = `${profile.siteUrl}${path}`
   return (
     <>
@@ -55,7 +54,7 @@ export default async function ServicePageRoute({ params }: Params) {
       <Journey steps={s.showcase.journey} />
       <StoryWindows story={s.showcase.story} stack={s.stack} />
       <DashboardShowcase data={s.showcase.dashboard} />
-      <WorkWithMe request={s.showcase.request} next={{ name: next.name, href: serviceHref(next) }} />
+      <WorkWithMe request={s.showcase.request} />
       <RelatedWork slugs={s.related} />
       <section id="faq" aria-labelledby="faq-title" className="shell relative overflow-x-clip py-20 sm:py-28">
         <Ribbon variant="hook" width={26} className="absolute -right-6 top-10 w-56 max-sm:hidden sm:w-72" />

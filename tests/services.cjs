@@ -11,7 +11,7 @@ const check = (ok, name) => { console.log(`${ok ? 'PASS' : 'FAIL'}  ${name}`); i
 ;(async () => {
   const b = await chromium.launch({ executablePath: process.env.CHROME_PATH || undefined })
   for (const [w, h, tag] of [[1440, 900, 'desktop'], [390, 844, 'mobile']]) {
-    const ctx = await b.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: tag === 'mobile' ? 2 : 1 })
+    const ctx = await b.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: tag === 'mobile' ? 2 : 1, reducedMotion: 'reduce' })
     for (const path of pages) {
       const pg = await ctx.newPage(); const errors = []
       pg.on('pageerror', (e) => errors.push(e.message)); pg.on('console', (m) => m.type() === 'error' && errors.push(m.text()))
@@ -62,6 +62,18 @@ const check = (ok, name) => { console.log(`${ok ? 'PASS' : 'FAIL'}  ${name}`); i
   const box = await card.boundingBox()
   await pg.mouse.click(box.x + box.width / 2, box.y + box.height * 0.6); await pg.waitForURL(/hosting-infrastructure/, { timeout: 5000 }).catch(() => {})
   check(pg.url().endsWith('/services/hosting-infrastructure/'), `clicking the middle of a card opens its page (${pg.url()})`)
+  // Client-side navigation: every page must reveal without a refresh.
+  await pg.goto(BASE + '/'); await pg.evaluate(() => sessionStorage.setItem('iz-intro', 'seen')); await pg.goto(BASE + '/'); await pg.waitForTimeout(600)
+  await pg.locator('header nav a', { hasText: 'Services' }).click(); await pg.waitForURL(/\/services\/$/); await pg.waitForTimeout(900)
+  const shown = () => pg.evaluate(() => ({ h1: document.querySelector('h1')?.hasAttribute('data-shown'), intro: document.documentElement.dataset.intro }))
+  check((await shown()).h1, 'services hub reveals after nav from home')
+  for (const target of ['ecommerce-development', 'ai-integration']) {
+    const link = pg.locator(`a.svc-card[href="/services/${target}/"]`).first()
+    await link.scrollIntoViewIfNeeded(); await link.click(); await pg.waitForURL(new RegExp(target)); await pg.waitForTimeout(2800)
+    const st = await shown()
+    const panel = await pg.locator('.hero-card').first().evaluate((el) => getComputedStyle(el).opacity)
+    check(st.h1 && st.intro === 'seen' && Number(panel) > 0.9, `${target} renders fully after client navigation (h1 ${st.h1}, intro ${st.intro}, card ${panel})`)
+  }
   const llms = await (await fetch(BASE + '/llms.txt')).text()
   check(llms.startsWith('# Ikram Zafar') && llms.includes('/services/ai-integration/'), 'llms.txt lists services')
   await b.close()

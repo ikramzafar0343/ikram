@@ -1,36 +1,37 @@
 /**
- * Geometry for the journey ribbon (viewBox 1000 wide). Stops sit on a gently weaving centre spine;
- * text alternates left and right of it, so the line never crosses a title. Every third gap gets one
- * small, symmetrical loop as an accent.
+ * Geometry for the journey ribbon. Stops sit on a gently weaving spine; every third gap gets one small,
+ * symmetrical loop placed away from the text. Desktop centres the spine (text alternates sides); mobile
+ * runs it down a left gutter (text always on the right).
  */
-export const GAP = 250
-const TOP = 150
-const CX = 500
-const SWAY = 46
+type Layout = { width: number; cx: number; sway: number; gap: number; top: number; loop: number; startDx: number; endDx: number; loopSide?: 1 | -1 }
 
-export function journeyGeometry(count: number) {
-  const height = TOP + (count - 1) * GAP + 170
-  const points = Array.from({ length: count }, (_, i) => [CX + (i % 2 === 0 ? -SWAY : SWAY), TOP + i * GAP] as const)
-  const first = points[0] ?? [CX, TOP]
-  let d = `M${CX + 330} 0 C ${CX + 300} ${TOP * 0.55}, ${first[0] + 40} ${first[1] - 70}, ${first[0]} ${first[1]}`
+export const DESKTOP: Layout = { width: 1000, cx: 500, sway: 46, gap: 250, top: 150, loop: 62, startDx: 330, endDx: -300 }
+export const MOBILE: Layout = { width: 400, cx: 44, sway: 14, gap: 300, top: 70, loop: 26, startDx: 120, endDx: 0, loopSide: 1 }
+
+export function journeyGeometry(count: number, L: Layout = DESKTOP) {
+  const height = L.top + (count - 1) * L.gap + (L === MOBILE ? 230 : 170)
+  const points = Array.from({ length: count }, (_, i) => [L.cx + (i % 2 === 0 ? -L.sway : L.sway), L.top + i * L.gap] as const)
+  const first = points[0] ?? [L.cx, L.top]
+  let d = `M${L.cx + L.startDx} 0 C ${L.cx + L.startDx * 0.9} ${L.top * 0.55}, ${first[0] + 30} ${first[1] - 60}, ${first[0]} ${first[1]}`
   points.forEach(([x, y], i) => {
     const next = points[i + 1]
     if (!next) return
     const [nx, ny] = next
     if (i % 3 === 1) {
-      // Loop sits on the side away from this stop's text (even stops have text on the right).
-      const my = (y + ny) / 2 + 30
-      const side = i % 2 === 0 ? -1 : 1
-      d += ` C ${x} ${y + 60}, ${CX} ${my - 50}, ${CX} ${my}`
-      d += ` C ${CX} ${my + 34}, ${CX + side * 62} ${my + 34}, ${CX + side * 62} ${my}`
-      d += ` C ${CX + side * 62} ${my - 34}, ${CX} ${my - 34}, ${CX} ${my}`
-      d += ` C ${CX} ${my + 50}, ${nx} ${ny - 60}, ${nx} ${ny}`
+      // Loop sits away from the text: alternate sides on desktop, always toward the gutter edge on mobile.
+      const my = (y + ny) / 2 + L.gap * 0.12
+      const side = L.loopSide ?? (i % 2 === 0 ? -1 : 1)
+      const r = L.loop
+      d += ` C ${x} ${y + L.gap * 0.24}, ${L.cx} ${my - r * 0.8}, ${L.cx} ${my}`
+      d += ` C ${L.cx} ${my + r * 0.55}, ${L.cx + side * r} ${my + r * 0.55}, ${L.cx + side * r} ${my}`
+      d += ` C ${L.cx + side * r} ${my - r * 0.55}, ${L.cx} ${my - r * 0.55}, ${L.cx} ${my}`
+      d += ` C ${L.cx} ${my + r * 0.8}, ${nx} ${ny - L.gap * 0.24}, ${nx} ${ny}`
     } else {
-      d += ` C ${x} ${y + GAP * 0.45}, ${nx} ${ny - GAP * 0.45}, ${nx} ${ny}`
+      d += ` C ${x} ${y + L.gap * 0.45}, ${nx} ${ny - L.gap * 0.45}, ${nx} ${ny}`
     }
   })
   const last = points[points.length - 1] ?? first
-  const end = [CX - 300, height - 24] as const
-  d += ` C ${last[0]} ${last[1] + 90}, ${end[0] + 120} ${end[1]}, ${end[0]} ${end[1]}`
+  const end = [L.cx + L.endDx, height - 24] as const
+  d += L.endDx === 0 ? ` C ${last[0]} ${last[1] + 80}, ${end[0]} ${end[1] - 80}, ${end[0]} ${end[1]}` : ` C ${last[0]} ${last[1] + 90}, ${end[0] + 120} ${end[1]}, ${end[0]} ${end[1]}`
   return { points, height, d, end }
 }

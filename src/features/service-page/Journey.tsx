@@ -3,7 +3,7 @@ import type { JourneyStep } from '@/content/services/types'
 import { ProgressBox } from '@/shared/ui/ProgressBox'
 import { SectionHead } from '@/shared/ui/SectionHead'
 import { deliverableIcons } from './deliverableIcons'
-import { journeyGeometry } from './journeyPath'
+import { journeyGeometry, MOBILE } from './journeyPath'
 
 type Props = { steps: readonly JourneyStep[] }
 
@@ -27,6 +27,7 @@ function Title({ step, align }: { step: JourneyStep; align: 'start' | 'end' }) {
  */
 export function Journey({ steps }: Props) {
   const g = journeyGeometry(steps.length)
+  const m = journeyGeometry(steps.length, MOBILE)
   return (
     <section aria-labelledby="journey-title" className="overflow-hidden py-24 sm:py-32">
       <SectionHead index="02" label="How it works" id="journey-title" title="From first call to launch." aside={<p>{steps.length} stops, each one shipped and reviewed with you.</p>} />
@@ -71,25 +72,38 @@ export function Journey({ steps }: Props) {
         </div>
       </ProgressBox>
 
-      <ProgressBox className="jr shell relative md:hidden" start={0.65} end={0.65}>
-        <span className="absolute bottom-3 left-[2.15rem] top-3 w-px border-l-2 border-dotted border-line" aria-hidden />
-        <span className="jr-fill absolute bottom-3 left-[2.05rem] top-3 w-[4px] origin-top rounded-full bg-ink" aria-hidden />
-        <ol className="space-y-12">
-          {steps.map((s, i) => (
-            <li key={s.title.join(' ')} className="jr-step relative pl-16" style={{ '--t': ((i + 0.15) / steps.length).toFixed(3) } as CSSProperties}>
-              <span className="jr-dot absolute left-[1.45rem] top-1 grid size-6 place-items-center rounded-full border-2 border-ink bg-paper" aria-hidden>
-                <span className="jr-dot-fill size-2.5 rounded-full bg-ink" />
-              </span>
-              <span className="jr-tag inline-block rounded-full border border-ink px-3 py-1 font-mono text-[0.6rem] uppercase tracking-wider">
-                {num(i)} · {s.tag}
-              </span>
-              <div className="mt-3">
-                <Title step={s} align="start" />
-              </div>
-              <p className="mt-2 text-sm leading-relaxed text-ink-2">{s.text}</p>
-            </li>
-          ))}
-        </ol>
+      <ProgressBox className="jr shell relative md:hidden" start={0.62} end={0.62}>
+        <div className="relative" style={{ aspectRatio: `400 / ${m.height}` }}>
+          <svg viewBox={`0 0 400 ${m.height}`} className="absolute inset-0 size-full overflow-visible" fill="none" aria-hidden>
+            <path d={m.d} stroke="var(--color-line)" strokeWidth="2" strokeDasharray="2 8" strokeLinecap="round" />
+            <path d={m.d} pathLength={1} data-track className="jr-line" stroke="var(--color-ink)" strokeWidth="6" strokeLinecap="round" strokeLinejoin="round" />
+            {m.points.map(([x, y], i) => (
+              <g key={i} className="jr-node" style={{ '--t': (y / m.height).toFixed(3) } as CSSProperties}>
+                <circle cx={x} cy={y} r="12" fill="var(--color-paper)" stroke="var(--color-ink)" strokeWidth="2" />
+                <circle cx={x} cy={y} r="5.5" fill="var(--color-ink)" className="jr-node-fill" />
+              </g>
+            ))}
+            <circle r="7.5" cx={-40} cy={-40} data-head className="jr-head" fill="var(--color-ink)" stroke="var(--color-paper)" strokeWidth="2.5" />
+          </svg>
+          <ol>
+            {steps.map((s, i) => {
+              const [, y] = m.points[i] ?? [0, 0]
+              return (
+                <li key={s.title.join(' ')} className="jr-step absolute left-[25%] right-0" style={{ top: `${(y / m.height) * 100}%`, '--t': (y / m.height).toFixed(3) } as CSSProperties}>
+                  <div className="-translate-y-3">
+                    <span className="jr-tag inline-block rounded-full border border-ink px-3 py-1 font-mono text-[0.6rem] uppercase tracking-wider">
+                      {num(i)} · {s.tag}
+                    </span>
+                    <div className="mt-3">
+                      <Title step={s} align="start" />
+                    </div>
+                    <p className="mt-2 text-sm leading-relaxed text-ink-2">{s.text}</p>
+                  </div>
+                </li>
+              )
+            })}
+          </ol>
+        </div>
       </ProgressBox>
     </section>
   )

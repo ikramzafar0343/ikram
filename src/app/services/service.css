@@ -79,22 +79,17 @@
 .jr-node {
   --on: clamp(0, (var(--p, 1) - var(--t)) * 30 + 0.5, 1);
 }
-.jr-node-fill,
-.jr-dot-fill {
+.jr-node-fill {
   transform-box: fill-box;
   transform-origin: center;
   transform: scale(var(--on));
   opacity: var(--on);
 }
-.jr-node-fill,
-.jr-dot-fill {
+.jr-node-fill {
   transition: transform 0.25s ease;
 }
 .jr-icon {
   transform: rotate(calc((1 - var(--on, 1)) * -20deg)) scale(calc(0.75 + var(--on, 1) * 0.25));
-}
-.jr-fill {
-  transform: scaleY(var(--p, 1));
 }
 
 /* Photo section: cards float in one after another, the tracker fills, blocks slide up */

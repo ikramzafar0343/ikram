@@ -84,7 +84,7 @@ export function StoryWindows({ story, stack }: { story: Story; stack: readonly s
                 </ul>
               </div>
               <p className="st text-night-muted" style={at(4)}>
-                <span className="text-paper">⬢</span> Analysed scope <span className="opacity-60">2s</span>
+                <span className="text-paper">⬢</span> Analysed scope <span>2s</span>
               </p>
               <p className="st text-night-muted" style={at(4.4)}>
                 <span className="text-paper">⬢</span> Started {story.tasks.length} tasks

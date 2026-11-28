@@ -46,38 +46,38 @@ export function DashboardShowcase({ data }: { data: Dashboard }) {
       <div className="shell">
         <div data-observe className="dash on-night relative rounded-[1.75rem] bg-night p-1.5 text-paper shadow-[0_60px_120px_-50px_rgba(0,0,0,0.6)] sm:p-2">
           <span className="dash-glow" aria-hidden />
-          <div className="grid overflow-hidden rounded-[1.4rem] bg-night-2 lg:grid-cols-[12.5rem_minmax(0,1fr)]">
-            <aside className="hidden border-r border-night-line p-4 lg:flex lg:flex-col" aria-hidden>
-              <p className="flex items-center gap-2 px-2 text-sm font-semibold">
+          <div className="grid grid-cols-[3.25rem_minmax(0,1fr)] overflow-hidden rounded-[1.4rem] bg-night-2 lg:grid-cols-[12.5rem_minmax(0,1fr)]">
+            <aside className="flex flex-col items-center border-r border-night-line px-2 py-4 lg:items-stretch lg:p-4" aria-hidden>
+              <p className="flex items-center gap-2 text-sm font-semibold lg:px-2">
                 <span className="grid size-7 place-items-center rounded-lg bg-paper text-xs font-bold text-ink">{data.app.charAt(0).toUpperCase()}</span>
-                {data.app}
+                <span className="hidden lg:inline">{data.app}</span>
               </p>
               <ul className="mt-7 space-y-0.5 text-sm">
                 {data.nav.map(([n, icon], i) => (
-                  <li key={n} className={`flex items-center gap-2.5 rounded-lg px-2.5 py-2 ${i === 0 ? 'bg-night-3 text-paper' : 'text-night-muted'}`}>
+                  <li key={n} className={`flex items-center gap-2.5 rounded-lg p-2 lg:px-2.5 ${i === 0 ? 'bg-night-3 text-paper' : 'text-night-muted'}`}>
                     <span className="size-4 shrink-0" data-draw>
                       {deliverableIcons[icon]}
                     </span>
-                    {n}
+                    <span className="hidden lg:inline">{n}</span>
                   </li>
                 ))}
               </ul>
-              <div className="mt-auto rounded-xl border border-night-line p-3 text-xs text-night-muted">
+              <div className="mt-auto hidden rounded-xl border border-night-line p-3 text-xs text-night-muted lg:block">
                 <p className="text-paper">Sample workspace</p>
                 <p className="mt-1">Example data for this demo.</p>
               </div>
             </aside>
 
-            <div className="min-w-0 p-4 sm:p-6">
+            <div className="min-w-0 p-3 sm:p-6">
               <div className="flex items-center gap-3 border-b border-night-line pb-4" aria-hidden>
                 <span className="flex min-w-0 flex-1 items-center gap-2 rounded-lg border border-night-line px-3 py-2 text-xs text-night-muted">
                   <span className="size-3.5 shrink-0" data-draw>{deliverableIcons.search}</span>
                   <span className="truncate">Search…</span>
                   <span className="ml-auto rounded border border-night-line px-1.5 font-mono text-[0.6rem] max-sm:hidden">⌘K</span>
                 </span>
-                <span className="flex items-center gap-2 text-xs text-night-muted max-sm:hidden">
+                <span className="flex items-center gap-2 text-xs text-night-muted">
                   <span className="dot-live text-paper" />
-                  {data.status}
+                  <span className="max-sm:hidden">{data.status}</span>
                 </span>
                 <span className="grid size-8 shrink-0 place-items-center rounded-full bg-paper text-[0.65rem] font-bold text-ink">AK</span>
               </div>
