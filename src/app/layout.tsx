@@ -27,6 +27,7 @@ const bootScript = `(function(){var d=document.documentElement;d.classList.add('
 const personLd = {
   '@context': 'https://schema.org',
   '@type': 'Person',
+  '@id': `${profile.siteUrl}/#person`,
   name: profile.name,
   jobTitle: profile.role,
   url: profile.siteUrl,

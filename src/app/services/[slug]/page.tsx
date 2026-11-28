@@ -1,0 +1,83 @@
+import type { Metadata } from 'next'
+import { notFound } from 'next/navigation'
+import { profile } from '@/content/profile'
+import { serviceBySlug, serviceHref, servicePages } from '@/content/services'
+import { FaqList } from '@/features/service-page/FaqList'
+import { JsonLd } from '@/features/service-page/JsonLd'
+import { OtherServices } from '@/features/service-page/OtherServices'
+import { RelatedWork } from '@/features/service-page/RelatedWork'
+import { serviceArt } from '@/features/service-page/serviceArt'
+import { ServiceCta } from '@/features/service-page/ServiceCta'
+import { ServiceDeliverables } from '@/features/service-page/ServiceDeliverables'
+import { ServiceFacts } from '@/features/service-page/ServiceFacts'
+import { ServiceHero } from '@/features/service-page/ServiceHero'
+import { ServiceSteps } from '@/features/service-page/ServiceSteps'
+import { pageMetadata, personRef, webPageLd } from '../seo'
+
+type Params = { params: Promise<{ slug: string }> }
+
+export const dynamicParams = false
+export const generateStaticParams = () => servicePages.map((s) => ({ slug: s.slug }))
+
+export async function generateMetadata({ params }: Params): Promise<Metadata> {
+  const s = serviceBySlug((await params).slug)
+  return s ? pageMetadata(s.title, s.description, serviceHref(s)) : {}
+}
+
+export default async function ServicePageRoute({ params }: Params) {
+  const s = serviceBySlug((await params).slug)
+  if (!s) notFound()
+  const path = serviceHref(s)
+  const url = `${profile.siteUrl}${path}`
+  return (
+    <>
+      <ServiceHero
+        crumbs={[
+          { name: 'Home', href: '/' },
+          { name: 'Services', href: '/services/' },
+          { name: s.name, href: path },
+        ]}
+        eyebrow={`Service — ${s.name}`}
+        title={s.h1}
+        answer={s.answer}
+        art={serviceArt[s.key]}
+      />
+      <ServiceFacts facts={s.facts} />
+      <ServiceDeliverables items={s.deliverables} />
+      <ServiceSteps steps={s.steps} stack={s.stack} />
+      <RelatedWork slugs={s.related} />
+      <section id="faq" aria-labelledby="faq-title" className="shell py-20 sm:py-28">
+        <p className="eyebrow mb-6 flex items-center gap-3" data-reveal>
+          <span className="inline-block h-px w-8 bg-current" aria-hidden />
+          04 / FAQ
+        </p>
+        <h2 id="faq-title" className="title-xl mb-12" data-reveal>
+          Common questions.
+        </h2>
+        <FaqList faqs={s.faqs} id={`${url}#faq`} />
+      </section>
+      <OtherServices current={s.slug} />
+      <ServiceCta line="Let's build it properly." />
+      <JsonLd data={webPageLd(path, s.title, s.description)} />
+      <JsonLd
+        data={{
+          '@context': 'https://schema.org',
+          '@type': 'Service',
+          '@id': `${url}#service`,
+          name: s.h1,
+          serviceType: s.serviceType,
+          description: s.answer,
+          url,
+          provider: personRef,
+          areaServed: { '@type': 'Place', name: 'Worldwide' },
+          availableChannel: { '@type': 'ServiceChannel', serviceUrl: `${profile.siteUrl}/#contact` },
+          hasOfferCatalog: {
+            '@type': 'OfferCatalog',
+            name: `${s.name} deliverables`,
+            itemListElement: s.deliverables.map((d) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: d.title, description: d.text } })),
+          },
+        }}
+      />
+    </>
+  )
+}

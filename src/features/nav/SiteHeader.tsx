@@ -5,7 +5,7 @@ import { cx } from '@/shared/lib/cx'
 import { LOCK_EVENT, UNLOCK_EVENT } from '@/shared/lib/events'
 import { MenuDialog } from './MenuDialog'
 
-export function SiteHeader({ brand, nav, actions }: { brand: ReactNode; nav: ReactNode; actions: ReactNode }) {
+export function SiteHeader({ brand, nav, actions, base = '' }: { brand: ReactNode; nav: ReactNode; actions: ReactNode; base?: '' | '/' }) {
   const dialogRef = useRef<HTMLDialogElement>(null)
   const [scrolled, setScrolled] = useState(false)
   const [open, setOpen] = useState(false)
@@ -57,7 +57,7 @@ export function SiteHeader({ brand, nav, actions }: { brand: ReactNode; nav: Rea
           </div>
         </div>
       </header>
-      <MenuDialog ref={dialogRef} onClosed={onClosed} />
+      <MenuDialog ref={dialogRef} onClosed={onClosed} base={base} />
     </>
   )
 }

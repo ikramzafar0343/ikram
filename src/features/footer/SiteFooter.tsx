@@ -1,16 +1,16 @@
-import { navItems, profile } from '@/content/profile'
+import { navHref, navItems, profile } from '@/content/profile'
 import { BrandMark } from '@/shared/ui/BrandMark'
 import { Swap } from '@/shared/ui/Swap'
 import { TerminalSignoff } from './TerminalSignoff'
 
-export function SiteFooter() {
+export function SiteFooter({ base = '' }: { base?: '' | '/' }) {
   return (
     <footer className="on-night overflow-hidden bg-night text-paper">
       <div className="shell pb-10 pt-20">
         <div className="flex flex-col gap-10 md:flex-row md:items-end md:justify-between">
           <div>
             <p className="eyebrow">Available for new projects</p>
-            <a href="#contact" className="mt-4 block text-[clamp(2.4rem,7vw,5.5rem)] font-semibold leading-none tracking-[-0.05em]">
+            <a href={navHref('#contact', base)} className="mt-4 block text-[clamp(2.4rem,7vw,5.5rem)] font-semibold leading-none tracking-[-0.05em]">
               <Swap>Let&apos;s talk →</Swap>
             </a>
           </div>
@@ -22,7 +22,7 @@ export function SiteFooter() {
             <ul className="space-y-1">
               {navItems.map((n) => (
                 <li key={n.href}>
-                  <a href={n.href} className="inline-flex min-h-10 items-center text-night-muted transition-colors hover:text-paper">
+                  <a href={navHref(n.href, base)} className="inline-flex min-h-10 items-center text-night-muted transition-colors hover:text-paper">
                     <Swap>{n.label}</Swap>
                   </a>
                 </li>
@@ -53,7 +53,7 @@ export function SiteFooter() {
         </svg>
         <div className="mt-6 flex flex-col justify-between gap-2 text-xs text-night-muted sm:flex-row">
           <p>© {new Date().getFullYear()} {profile.name}. Hand-built in Next.js.</p>
-          <a href="#top" className="hover:text-paper">
+          <a href={base === '' ? '#top' : '#main'} className="hover:text-paper">
             Back to top ↑
           </a>
         </div>

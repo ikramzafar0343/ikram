@@ -21,6 +21,9 @@ export const profile = {
   ] satisfies SocialLink[],
 } as const
 
+/** On the home page links are in-page anchors; elsewhere they point back to "/#section" (Services → hub page). */
+export const navHref = (href: string, base: '' | '/') => (base === '' ? href : href === '#services' ? '/services/' : `/${href}`)
+
 export const navItems = [
   { label: 'Work', href: '#work' },
   { label: 'Services', href: '#services' },

@@ -3,7 +3,7 @@ import { BrandMark } from './BrandMark'
 import type { BrandName } from './brandIcons'
 
 // Real brand marks where a public logo exists (Simple Icons, CC0); neutral line icons otherwise.
-const brands: Record<string, BrandName> = {
+export const techBrands: Record<string, BrandName> = {
   'Next.js': 'nextdotjs',
   React: 'react',
   'Node.js': 'nodedotjs',
@@ -18,6 +18,14 @@ const brands: Record<string, BrandName> = {
   Vercel: 'vercel',
   'Web design': 'figma',
   'Product design': 'figma',
+  TypeScript: 'typescript',
+  Python: 'python',
+  Stripe: 'stripe',
+  Shopify: 'shopify',
+  Linux: 'linux',
+  PHP: 'php',
+  Docker: 'docker',
+  WordPress: 'wordpress',
 }
 
 const line = (d: ReactNode) => (
@@ -36,7 +44,7 @@ const generic: Record<string, ReactNode> = {
 
 /** Logo + label chip used for a project's stack. */
 export function TechIcon({ name }: { name: string }) {
-  const brand = brands[name]
+  const brand = techBrands[name]
   if (brand) return <BrandMark name={brand} size={13} />
   return generic[name] ?? line(<circle cx="12" cy="12" r="3" />)
 }

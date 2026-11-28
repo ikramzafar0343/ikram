@@ -1,16 +1,17 @@
 'use client'
 
 import { useRef, type CSSProperties, type MouseEvent, type RefObject } from 'react'
-import { navItems, profile } from '@/content/profile'
+import { navHref, navItems, profile } from '@/content/profile'
 import { scrollToHash } from '@/shared/lib/scroll'
 import { ArrowUpRight, Close, Download } from '@/shared/ui/icons'
 
 type Props = {
   ref: RefObject<HTMLDialogElement | null>
   onClosed: () => void
+  base: '' | '/'
 }
 
-export function MenuDialog({ ref, onClosed }: Props) {
+export function MenuDialog({ ref, onClosed, base }: Props) {
   const pendingHash = useRef<string | null>(null)
   const close = () => ref.current?.close()
   const go = (e: MouseEvent<HTMLAnchorElement>, hash: string) => {
@@ -50,8 +51,8 @@ export function MenuDialog({ ref, onClosed }: Props) {
               {navItems.map((item, i) => (
                 <li key={item.href} className="menu-item" style={{ '--i': i } as CSSProperties}>
                   <a
-                    href={item.href}
-                    onClick={(e) => go(e, item.href)}
+                    href={navHref(item.href, base)}
+                    onClick={base === '' ? (e) => go(e, item.href) : close}
                     className="group flex items-baseline gap-4 py-1 text-[clamp(2.4rem,7vw,5.25rem)] font-semibold leading-[1.02] tracking-[-0.04em] transition-colors hover:text-night-muted sm:gap-6"
                   >
                     <span className="font-mono text-sm font-normal tracking-normal text-night-muted">0{i + 1}</span>
