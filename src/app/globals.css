@@ -2,6 +2,7 @@
 @import './motion.css';
 @import './effects.css';
 @import './interactions.css';
+@import './portrait.css';
 
 /* Black & white system: one ink, one paper, a disciplined grey ramp. Emphasis comes from contrast and motion. */
 @theme {

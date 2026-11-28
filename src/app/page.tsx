@@ -7,6 +7,7 @@ import { Hero } from '@/features/hero/Hero'
 import { HeaderBrand } from '@/features/nav/HeaderBrand'
 import { HeaderNav } from '@/features/nav/HeaderNav'
 import { SiteHeader } from '@/features/nav/SiteHeader'
+import { PortraitSection } from '@/features/portrait/PortraitSection'
 import { Process } from '@/features/process/Process'
 import { Services } from '@/features/services/Services'
 import { StackMarquee } from '@/features/stack/StackMarquee'
@@ -30,6 +31,7 @@ export default function HomePage() {
         <Work />
         <Process />
         <Experience />
+        <PortraitSection />
         <ContactSection />
       </main>
       <SiteFooter />

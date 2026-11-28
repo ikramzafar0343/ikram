@@ -1,0 +1,61 @@
+/* Portrait with floating cards (home + service pages): the person rises in, cards float in one after
+   another, the tracker fills and the black blocks slide up. */
+@keyframes card-in {
+  from { opacity: 0; transform: translateY(28px) scale(0.95); }
+  to { opacity: 1; transform: none; }
+}
+.js .wwm .wwm-card {
+  opacity: 0;
+}
+.js .wwm[data-shown] .wwm-card {
+  animation: card-in 0.9s var(--ease-out-expo) forwards;
+  animation-delay: var(--d);
+}
+.js .wwm .wwm-track {
+  transform: scaleX(0);
+  transform-origin: left;
+}
+.js .wwm[data-shown] .wwm-track {
+  animation: bar 1s var(--ease-out-expo) 1.3s forwards;
+}
+.js .wwm .wwm-block {
+  transform: translateY(40px);
+  opacity: 0;
+  transition: transform 1.2s var(--ease-out-expo), opacity 0.8s ease;
+}
+.js .wwm[data-shown] .wwm-block {
+  transform: none;
+  opacity: 1;
+}
+.js .wwm .wwm-person {
+  opacity: 0;
+  translate: -50% 30px;
+  transition: opacity 0.9s ease 0.25s, translate 1.2s var(--ease-out-expo) 0.25s;
+}
+.js .wwm[data-shown] .wwm-person {
+  opacity: 1;
+  translate: -50% 0;
+}
+
+.track-dot {
+  animation: pulse-dot 2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js .wwm .wwm-track,
+  .js .wwm .wwm-block {
+    transform: none;
+    opacity: 1;
+  }
+  .js .wwm .wwm-card,
+  .js .wwm .wwm-person {
+    opacity: 1;
+    animation: none;
+  }
+  .js .wwm .wwm-person {
+    translate: -50% 0;
+  }
+  .track-dot {
+    animation: none;
+  }
+}
