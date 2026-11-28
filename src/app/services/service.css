@@ -120,6 +120,15 @@
   transform: none;
   opacity: 1;
 }
+.js .wwm .wwm-person {
+  opacity: 0;
+  translate: -50% 30px;
+  transition: opacity 0.9s ease 0.25s, translate 1.2s var(--ease-out-expo) 0.25s;
+}
+.js .wwm[data-shown] .wwm-person {
+  opacity: 1;
+  translate: -50% 0;
+}
 
 @media (prefers-reduced-motion: reduce) {
   .js .rb path,
@@ -138,9 +147,14 @@
     transform: none;
     opacity: 1;
   }
-  .js .wwm .wwm-card {
+  .js .wwm .wwm-card,
+  .js .wwm .wwm-person {
     opacity: 1;
     animation: none;
+    translate: -50% 0;
+  }
+  .js .wwm .wwm-card {
+    translate: none;
   }
   .jr-step {
     opacity: 1;

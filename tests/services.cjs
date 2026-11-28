@@ -72,6 +72,8 @@ const check = (ok, name) => { console.log(`${ok ? 'PASS' : 'FAIL'}  ${name}`); i
     await link.scrollIntoViewIfNeeded(); await link.click(); await pg.waitForURL(new RegExp(target)); await pg.waitForTimeout(2800)
     const st = await shown()
     const panel = await pg.locator('.hero-card').first().evaluate((el) => getComputedStyle(el).opacity)
+    const top = await pg.evaluate(() => Math.round(window.scrollY))
+    check(top < 40, `${target} opens at the top of the page (scrollY ${top})`)
     check(st.h1 && st.intro === 'seen' && Number(panel) > 0.9, `${target} renders fully after client navigation (h1 ${st.h1}, intro ${st.intro}, card ${panel})`)
   }
   const llms = await (await fetch(BASE + '/llms.txt')).text()
