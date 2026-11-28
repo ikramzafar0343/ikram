@@ -4,6 +4,7 @@ import { profile } from '@/content/profile'
 import { serviceBySlug, serviceHref, servicePages } from '@/content/services'
 import { FaqList } from '@/features/service-page/FaqList'
 import { JsonLd } from '@/features/service-page/JsonLd'
+import { Ribbon } from '@/features/service-page/Ribbon'
 import { OtherServices } from '@/features/service-page/OtherServices'
 import { RelatedWork } from '@/features/service-page/RelatedWork'
 import { serviceArt } from '@/features/service-page/serviceArt'
@@ -11,7 +12,11 @@ import { ServiceCta } from '@/features/service-page/ServiceCta'
 import { ServiceDeliverables } from '@/features/service-page/ServiceDeliverables'
 import { ServiceFacts } from '@/features/service-page/ServiceFacts'
 import { ServiceHero } from '@/features/service-page/ServiceHero'
-import { ServiceSteps } from '@/features/service-page/ServiceSteps'
+import { DashboardShowcase } from '@/features/service-page/DashboardShowcase'
+import { HeroArt } from '@/features/service-page/HeroArt'
+import { Journey } from '@/features/service-page/Journey'
+import { StoryWindows } from '@/features/service-page/StoryWindows'
+import { symbols } from '@/features/services/symbols'
 import { pageMetadata, personRef, webPageLd } from '../seo'
 
 type Params = { params: Promise<{ slug: string }> }
@@ -40,23 +45,27 @@ export default async function ServicePageRoute({ params }: Params) {
         eyebrow={`Service — ${s.name}`}
         title={s.h1}
         answer={s.answer}
-        art={serviceArt[s.key]}
+        art={<HeroArt art={serviceArt[s.key]} cards={s.showcase.hero} />}
+        pill={symbols[s.key]}
       />
       <ServiceFacts facts={s.facts} />
       <ServiceDeliverables items={s.deliverables} />
-      <ServiceSteps steps={s.steps} stack={s.stack} />
+      <Journey steps={s.showcase.journey} />
+      <StoryWindows story={s.showcase.story} stack={s.stack} />
+      <DashboardShowcase data={s.showcase.dashboard} />
       <RelatedWork slugs={s.related} />
-      <section id="faq" aria-labelledby="faq-title" className="shell py-20 sm:py-28">
+      <section id="faq" aria-labelledby="faq-title" className="shell relative overflow-x-clip py-20 sm:py-28">
+        <Ribbon variant="hook" width={26} className="absolute -right-6 top-10 w-56 max-sm:hidden sm:w-72" />
         <p className="eyebrow mb-6 flex items-center gap-3" data-reveal>
           <span className="inline-block h-px w-8 bg-current" aria-hidden />
-          04 / FAQ
+          05 / FAQ
         </p>
         <h2 id="faq-title" className="title-xl mb-12" data-reveal>
           Common questions.
         </h2>
         <FaqList faqs={s.faqs} id={`${url}#faq`} />
       </section>
-      <OtherServices current={s.slug} />
+      <OtherServices current={s.slug} index="06" />
       <ServiceCta line="Let's build it properly." />
       <JsonLd data={webPageLd(path, s.title, s.description)} />
       <JsonLd

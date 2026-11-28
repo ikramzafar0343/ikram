@@ -1,3 +1,4 @@
+import { hostingShowcase } from './showcase/hosting'
 import type { ServicePage } from './types'
 
 export const hostingService: ServicePage = {
@@ -24,12 +25,7 @@ export const hostingService: ServicePage = {
     { icon: 'shield', title: 'Hardening', text: 'Firewall rules, safe defaults and audit trails for admin actions.' },
     { icon: 'gauge', title: 'Monitoring', text: 'Usage, limits and alerts so problems surface before tickets do.' },
   ],
-  steps: [
-    { title: 'Map', text: 'Products, billing rules and the provisioning path today.' },
-    { title: 'Design', text: 'Order flow, client area and admin screens.' },
-    { title: 'Build', text: 'Modules and automation tested on staging servers.' },
-    { title: 'Roll out', text: 'Gradual go-live with rollback and monitoring.' },
-  ],
+  showcase: hostingShowcase,
   stack: ['Next.js', 'WHMCS', 'cPanel', 'Node.js', 'Linux', 'PHP'],
   related: ['mdmhost', 'runracks'],
   faqs: [

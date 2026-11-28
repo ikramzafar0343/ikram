@@ -1,3 +1,4 @@
+import { webShowcase } from './showcase/web'
 import type { ServicePage } from './types'
 
 export const webService: ServicePage = {
@@ -24,12 +25,7 @@ export const webService: ServicePage = {
     { icon: 'gauge', title: 'Performance budgets', text: 'Fast first load and measured Core Web Vitals before launch.' },
     { icon: 'rocket', title: 'Deploy & handover', text: 'CI, hosting, monitoring and a clear README for whoever comes next.' },
   ],
-  steps: [
-    { title: 'Scope', text: 'We agree goals, users and a first release on one page.' },
-    { title: 'Design', text: 'Clickable flows and key screens before heavy code.' },
-    { title: 'Build', text: 'Weekly working releases you can try on a preview link.' },
-    { title: 'Launch', text: 'Production deploy, monitoring and a handover session.' },
-  ],
+  showcase: webShowcase,
   stack: ['Next.js', 'React', 'TypeScript', 'Node.js', 'PostgreSQL', 'Tailwind', 'Vercel'],
   related: ['avio', 'genesisfx', 'greentech', 'orbix'],
   faqs: [

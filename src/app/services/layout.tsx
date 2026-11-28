@@ -9,6 +9,8 @@ import { BrandSprite } from '@/shared/ui/BrandMark'
 import { RevealObserver } from '@/shared/ui/RevealObserver'
 import { Swap } from '@/shared/ui/Swap'
 import { techBrands } from '@/shared/ui/TechIcon'
+import './service.css'
+import './service-ui.css'
 
 // Service pages have no intro overlay: mark it seen before paint so load animations run at once.
 const skipIntro = `document.documentElement.dataset.intro='seen'`

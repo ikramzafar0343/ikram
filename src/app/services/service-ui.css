@@ -1,0 +1,185 @@
+/* Service pages: sample dashboard (CSS-only tabs and ranges) and the request-to-release windows. */
+
+@keyframes v-in {
+  from { transform: translateY(70%); opacity: 0; }
+}
+@keyframes dash-draw {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}
+@keyframes area-in {
+  from { opacity: 0; }
+}
+@keyframes st-in {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes tick-in {
+  from { opacity: 0; transform: scale(2.2); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes task-done {
+  0% { opacity: 0.25; }
+  60% { opacity: 1; }
+  100% { opacity: 1; }
+}
+
+/* Top glow on the dashboard frame */
+.dash-glow {
+  position: absolute;
+  inset: -1px 12% auto;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.9), transparent);
+  filter: blur(0.5px);
+  box-shadow: 0 0 40px 6px rgba(255, 255, 255, 0.25);
+}
+
+/* Segmented controls built from radio + label */
+.seg {
+  display: inline-flex;
+  gap: 2px;
+  border-radius: 999px;
+  border: 1px solid var(--color-night-line);
+  padding: 3px;
+}
+.seg label {
+  cursor: pointer;
+  border-radius: 999px;
+  padding: 0.45rem 0.85rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--color-night-muted);
+  transition: background-color 0.3s, color 0.3s;
+}
+.seg label:hover {
+  color: var(--color-paper);
+}
+.seg input:checked + label {
+  background: var(--color-paper);
+  color: var(--color-ink);
+}
+.seg input:focus-visible + label {
+  outline: 2px solid var(--color-paper);
+  outline-offset: 2px;
+}
+
+/* Range switching: only the selected range's values and chart are displayed. */
+.dash .rg {
+  display: none;
+}
+.dash:has(.rng0:checked) span.rg0,
+.dash:has(.rng1:checked) span.rg1,
+.dash:has(.rng2:checked) span.rg2 {
+  display: inline-block;
+  animation: v-in 0.7s var(--ease-out-expo) both;
+  animation-delay: var(--k, 0ms);
+}
+.dash:has(.rng0:checked) g.rg0,
+.dash:has(.rng1:checked) g.rg1,
+.dash:has(.rng2:checked) g.rg2 {
+  display: inline;
+}
+.dash .bar {
+  transform: scaleX(var(--b2));
+  transition: transform 0.9s var(--ease-out-expo);
+}
+.dash:has(.rng0:checked) .bar { transform: scaleX(var(--b0)); }
+.dash:has(.rng1:checked) .bar { transform: scaleX(var(--b1)); }
+.dash .dash-line {
+  stroke-dasharray: 1;
+  animation: dash-draw 1.6s var(--ease-in-out-quart) 0.2s both;
+}
+.dash .dash-area {
+  animation: area-in 1.2s ease 0.8s both;
+}
+.dash .dash-radar {
+  stroke-dasharray: 1;
+  animation: dash-draw 1.8s var(--ease-in-out-quart) 0.4s both;
+}
+.dash .dash-dot {
+  animation: area-in 0.6s ease 1.6s both;
+}
+
+/* Tabs */
+.dash .panel1 { display: none; }
+.dash:has(.tab1:checked) .panel0 { display: none; }
+.dash:has(.tab1:checked) .panel1 { display: block; }
+.dash:has(.tab1:checked) .panel1 li {
+  animation: st-in 0.5s var(--ease-out-expo) both;
+}
+
+/* Hold every dashboard animation until it scrolls into view */
+.js .dash:not([data-shown]) * {
+  animation-play-state: paused !important;
+}
+
+/* Request-to-release windows: a once-only sequence keyed by --at */
+.js .story .st {
+  opacity: 0;
+}
+.js .story[data-shown] .st {
+  animation: st-in 0.6s var(--ease-out-expo) forwards;
+  animation-delay: var(--at);
+}
+.js .story .tick {
+  display: inline-block;
+  opacity: 0;
+}
+.js .story[data-shown] .tick {
+  animation: tick-in 0.4s var(--ease-out-expo) forwards;
+  animation-delay: var(--at);
+}
+.js .story[data-shown] .task-dot {
+  animation: task-done 1.4s ease forwards, pulse-dot 1.6s ease-in-out 1.4s 2;
+  animation-delay: var(--at);
+}
+.story .type {
+  display: inline-block;
+  max-width: 100%;
+  overflow: hidden;
+  vertical-align: bottom;
+  white-space: nowrap;
+}
+.js .story .type {
+  width: 0;
+}
+.js .story[data-shown] .type {
+  animation: typing 1.4s steps(var(--n)) forwards;
+  animation-delay: var(--at);
+}
+.story .caret {
+  display: inline-block;
+  width: 0.5em;
+  height: 1.05em;
+  margin-left: 2px;
+  vertical-align: text-bottom;
+  background: currentColor;
+  animation: caret 1s steps(1) infinite;
+}
+.story-back {
+  transition: transform 1.2s var(--ease-out-expo);
+}
+.js .story:not([data-shown]) .story-back { transform: translateY(30px) rotate(-2deg); }
+.js .story:not([data-shown]) .story-front { transform: translateY(60px); }
+.story-front {
+  transition: transform 1.4s var(--ease-out-expo) 0.15s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dash *,
+  .js .story *,
+  .story .caret {
+    animation: none !important;
+  }
+  .js .story .st,
+  .js .story .tick {
+    opacity: 1;
+  }
+  .js .story .type {
+    width: auto;
+  }
+  .js .story .story-back,
+  .js .story .story-front {
+    transform: none;
+  }
+}

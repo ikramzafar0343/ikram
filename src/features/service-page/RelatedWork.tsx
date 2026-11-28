@@ -10,7 +10,7 @@ export function RelatedWork({ slugs }: { slugs: readonly string[] }) {
   if (items.length === 0) return null
   return (
     <section aria-labelledby="related-title" className="py-24 sm:py-32">
-      <SectionHead index="03" label="Proof" id="related-title" title="Live examples." aside={<p>Real sites, in production today.</p>} />
+      <SectionHead index="04" label="Proof" id="related-title" title="Live examples." aside={<p>Real sites, in production today.</p>} />
       <ul className="shell grid gap-x-6 gap-y-14 md:grid-cols-2">
         {items.map((p, i) => (
           <li key={p.slug} data-reveal style={{ '--d': `${(i % 2) * 120}ms` } as CSSProperties}>

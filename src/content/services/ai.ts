@@ -1,3 +1,4 @@
+import { aiShowcase } from './showcase/ai'
 import type { ServicePage } from './types'
 
 export const aiService: ServicePage = {
@@ -24,12 +25,7 @@ export const aiService: ServicePage = {
     { icon: 'chart', title: 'Measurement', text: 'Usage, answer quality and cost tracked from day one.' },
     { icon: 'code', title: 'Clean integration', text: 'Server-side calls, rate limits and caching inside your stack.' },
   ],
-  steps: [
-    { title: 'Pick', text: 'One task where AI clearly saves users time.' },
-    { title: 'Prototype', text: 'Test it on your real data before building UI.' },
-    { title: 'Build', text: 'Ship it into the product with guardrails.' },
-    { title: 'Measure', text: 'Track quality and cost; improve or remove.' },
-  ],
+  showcase: aiShowcase,
   stack: ['Next.js', 'Node.js', 'Python', 'PostgreSQL', 'Vercel'],
   related: ['mdmhost', 'runracks'],
   faqs: [

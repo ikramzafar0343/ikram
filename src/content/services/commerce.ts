@@ -1,3 +1,4 @@
+import { commerceShowcase } from './showcase/commerce'
 import type { ServicePage } from './types'
 
 export const commerceService: ServicePage = {
@@ -24,12 +25,7 @@ export const commerceService: ServicePage = {
     { icon: 'search', title: 'Search-ready pages', text: 'Structured data, clean URLs and fast pages for organic traffic.' },
     { icon: 'gauge', title: 'Speed', text: 'Optimised images and lean code so product pages load quickly.' },
   ],
-  steps: [
-    { title: 'Plan', text: 'Catalogue, payments, shipping and the platform choice.' },
-    { title: 'Design', text: 'Home, collection, product and checkout screens first.' },
-    { title: 'Build', text: 'Storefront, admin and payment flows on a preview link.' },
-    { title: 'Launch', text: 'Test orders, analytics, redirects and go-live.' },
-  ],
+  showcase: commerceShowcase,
   stack: ['Next.js', 'React', 'Node.js', 'Stripe', 'MongoDB', 'Shopify', 'Tailwind'],
   related: ['zermae', 'crav', 'wizecleaner'],
   faqs: [

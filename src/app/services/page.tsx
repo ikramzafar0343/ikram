@@ -2,6 +2,7 @@ import { generalFaqs, serviceHref, servicePages, servicesIndex } from '@/content
 import { profile } from '@/content/profile'
 import { FaqList } from '@/features/service-page/FaqList'
 import { JsonLd } from '@/features/service-page/JsonLd'
+import { Ribbon } from '@/features/service-page/Ribbon'
 import { OtherServices } from '@/features/service-page/OtherServices'
 import { ServiceCta } from '@/features/service-page/ServiceCta'
 import { ServiceHero } from '@/features/service-page/ServiceHero'
@@ -22,7 +23,8 @@ export default function ServicesHubPage() {
         answer={servicesIndex.answer}
       />
       <OtherServices heading="Pick a service." index="01" />
-      <section id="faq" aria-labelledby="faq-title" className="shell py-20 sm:py-28">
+      <section id="faq" aria-labelledby="faq-title" className="shell relative overflow-x-clip py-20 sm:py-28">
+        <Ribbon variant="hook" width={26} className="absolute -right-6 top-10 w-56 max-sm:hidden sm:w-72" />
         <p className="eyebrow mb-6 flex items-center gap-3" data-reveal>
           <span className="inline-block h-px w-8 bg-current" aria-hidden />
           02 / FAQ
